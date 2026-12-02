@@ -86,7 +86,11 @@ class Documento:
     articulos: list = field(default_factory=list)  # list[Articulo]
 
     def texto_normalizado(self) -> str:
-        return normalizar(self.texto)
+        cache = self.__dict__.get("_norm_cache")
+        if cache is None:
+            cache = normalizar(self.texto)
+            self.__dict__["_norm_cache"] = cache
+        return cache
 
 
 @dataclass
@@ -311,11 +315,14 @@ def _excerpto(cuerpo: str, minimo: int = 60, maximo: int = 260) -> str | None:
         if len(cand) > maximo:
             cand = cand[:maximo].rsplit(" ", 1)[0].rstrip(" ,;:.")
             # cortar por espacio mantiene substring contiguo
+        # descartar fragmentos que terminan a mitad de enumeración
+        if cand.endswith(":") or cand.endswith(",") or cand.endswith(";"):
+            continue
         if _texto_calidad(cand, minimo, maximo + 60) and _es_substring(cand, cuerpo):
             return cand
     # fallback: fragmento contiguo del inicio
     if len(cuerpo) >= minimo:
-        frag = cuerpo[:maximo].rsplit(" ", 1)[0].rstrip(" ,;:.")
+        frag = cuerpo[:maximo].rsplit(" ", 1)[0].rstrip(" ,;.")
         if len(frag) >= minimo and _es_substring(frag, cuerpo):
             return frag
     return None
@@ -351,10 +358,13 @@ def generar_preguntas(docs: list, cantidad: int | None = None, seed: int | None 
         fuentes_texto = arts if arts else [Articulo(d.nombre, None, "(sin número)", d.texto)]
         for a in fuentes_texto:
             exc = _excerpto(a.texto)
-            if exc and _es_substring(exc, d.texto):
+            if exc and normalizar(exc) in norm_docs[d.nombre]:
                 pool.append((d, a, exc))
 
     rng.shuffle(pool)
+
+    # normalizados de artículos por documento (cache para checks rápidos)
+    arts_norm_doc = {id(a): normalizar(a.texto) for d in docs for a in d.articulos}
 
     # numeros de articulo por documento para distractores + chequeo de unicidad
     nums_por_doc = {}
@@ -395,7 +405,7 @@ def generar_preguntas(docs: list, cantidad: int | None = None, seed: int | None 
             unico = nums.count(a.numero) == 1
             # el excerpt no debe aparecer en otro artículo del mismo documento
             en_otros_arts = any(
-                x is not a and exc_n in normalizar(x.texto)
+                x is not a and exc_n in arts_norm_doc[id(x)]
                 for x in d.articulos
             )
             otras_nums = sorted({n for n in nums if n != a.numero})
@@ -439,7 +449,7 @@ def generar_preguntas(docs: list, cantidad: int | None = None, seed: int | None 
                     continue
                 if oracion.count(valor) != 1:
                     continue
-                if not _es_substring(oracion, d.texto):
+                if normalizar(oracion) not in norm_docs[d.nombre]:
                     continue
                 # posición del número dentro de la oración recortada
                 # localizar el número en `oracion`

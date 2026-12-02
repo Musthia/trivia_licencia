@@ -34,8 +34,6 @@ BASE_DIR = Path(__file__).resolve().parent
 CARPETA_RECURSOS = BASE_DIR / "recursos"
 CORPUS_JSON = BASE_DIR / "normativa_corpus.json"
 
-PREGUNTAS_POR_RONDA = 10
-
 COLOR_FONDO = "#f4f6f9"
 COLOR_HEADER = "#1e3a8a"
 COLOR_TEXTO = "#1f2937"
