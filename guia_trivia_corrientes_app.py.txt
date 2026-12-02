@@ -1,0 +1,10 @@
+### Cómo funciona esta arquitectura desacoplada
+1. **Separación total entre código y leyes:** El archivo `normativa_corrientes.json` actúa como la fuente única de verdad.
+ Puedes agregar decenas de artículos nuevos de la **Ordenanza 3.202**, la **Ley Provincial 5.037** o la **Ley 24.449** copiando y 
+ pegando un bloque JSON.
+2. **Doble consulta en tiempo real:** Al generar la pregunta, extrae el enunciado y mezcla las opciones; al hacer clic en una respuesta, 
+el método `validar_respuesta_contra_fuente` busca el `id` de la regla en el archivo externo y audita si tu elección coincide con el texto 
+oficial.
+3. **Filtro por Jurisdicción:** Incluye un selector desplegable para que practiques específicamente normas **Nacionales**, 
+**Provinciales** o **Municipales** de Corrientes Capital, y un botón **`↻ Recargar JSON`** para actualizar la base en caliente 
+sin reiniciar el programa.

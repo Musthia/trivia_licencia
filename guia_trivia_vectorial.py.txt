@@ -1,0 +1,4 @@
+### Qué se agregó en esta versión
+* **Clase `RenderizadorVectorial`:** Calcula coordenadas trigonométricas (`math.cos` y `math.sin` para el octágono regular de **PARE**) y trazados geométricos (`create_polygon`, `create_oval`, `create_arc`, `create_line`) para dibujar las señales directamente en el lienzo.
+* **Evaluación visual real:** En el módulo **Señales Viales**, la pregunta ya no te describe la forma con texto; te muestra el dibujo del cartel en el recuadro izquierdo para que lo identifiques visualmente como en el examen teórico real.
+* **Cero dependencias externas:** Todo funciona con Python estándar sin instalar paquetes adicionales ni adjuntar carpetas de imágenes.

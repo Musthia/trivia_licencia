@@ -1,0 +1,4 @@
+### Cómo funciona la generación dinámica
+1. **Separación de datos y plantillas:** En lugar de guardar preguntas estáticas, la clase `GeneradorNormativaCorrientes` almacena parámetros normativos reales (límites en rutas nacionales de Corrientes como RN 12/14 [1.1.2], diferencias de alcoholemia urbana vs. nacional [1.2.4], subclases de motos [1.3.3], reglas de principiantes).
+2. **Construcción al vuelo:** Al presionar **Generar nueva pregunta**, el código elige una regla, selecciona distractores numéricos o conceptuales coherentes que no coincidan con la respuesta correcta, mezcla el orden de los 4 botones y redacta el fundamento legal exacto.
+3. **Evaluación estilo CEL:** Al finalizar, calcula tu porcentaje de efectividad tomando como referencia el umbral de aprobación exigido en los exámenes teóricos de Corrientes [1.1.2, 1.1.3].

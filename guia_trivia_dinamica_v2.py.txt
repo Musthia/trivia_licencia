@@ -1,0 +1,6 @@
+### Novedades de esta versión
+* **Generación triple en Señales Viales (`_gen_senales_viales`):** Por cada señal registrada en el Anexo L, el motor puede preguntar de 3 maneras distintas:
+  1. **Por acción:** Te describe el cartel y pregunta qué maniobra debes hacer.
+  2. **Por morfología:** Te da la forma y colores (ej. *romboidal amarilla* o *octogonal roja*) y debes identificar la señal.
+  3. **Por clasificación legal:** Evalúa si sabes distinguir entre señales **reglamentarias**, **preventivas**, **informativas** o **transitorias**.
+* **Selector de temas en vivo:** Agregué un menú desplegable superior (`Filtrar por tema`) para que puedas entrenar exclusivamente **Señales Viales** o dejarlo en **Todos los módulos** para simular el examen real.

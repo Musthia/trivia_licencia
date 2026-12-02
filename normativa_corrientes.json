@@ -1,0 +1,145 @@
+{
+  "metadatos": {
+    "jurisdiccion": "Municipalidad de la Ciudad de Corrientes, Argentina",
+    "categoria_licencia": "Clase A 1.2 (Motocicletas hasta 150 cc)",
+    "fuentes": [
+      "Ley Nacional N° 24.449 y Decreto 779/95",
+      "Ley Nacional N° 27.714 (Alcohol Cero Nacional)",
+      "Ley Provincial N° 5.037 (Adhesión Corrientes)",
+      "Ordenanza Municipal N° 3.202 (Código de Tránsito Corrientes)",
+      "Ordenanza Municipal N° 7.302 (Alcohol Cero Corrientes Capital)"
+    ]
+  },
+  "reglas": [
+    {
+      "id": "NAC-51-A1",
+      "nivel": "Nacional",
+      "norma": "Ley Nacional N° 24.449 - Art. 51 inc. a)",
+      "modulo": "Velocidades",
+      "grafico": "ICONO_VELOCIDAD",
+      "enunciado": "En zona urbana de Corrientes, salvo señalización en contrario, ¿cuál es la velocidad máxima permitida en calles?",
+      "respuesta_correcta": "40 km/h",
+      "distractores": ["30 km/h", "50 km/h", "60 km/h"],
+      "validacion_legal": "El Art. 51 inc. a) de la Ley 24.449 fija el límite máximo en calles urbanas en 40 km/h."
+    },
+    {
+      "id": "NAC-51-A2",
+      "nivel": "Nacional",
+      "norma": "Ley Nacional N° 24.449 - Art. 51 inc. a)",
+      "modulo": "Velocidades",
+      "grafico": "ICONO_VELOCIDAD",
+      "enunciado": "En avenidas urbanas (como Av. 3 de Abril o Av. Independencia), salvo cartel que indique otro valor, ¿cuál es la velocidad máxima?",
+      "respuesta_correcta": "60 km/h",
+      "distractores": ["40 km/h", "50 km/h", "70 km/h"],
+      "validacion_legal": "El Art. 51 inc. a) de la Ley 24.449 establece un máximo de 60 km/h para avenidas en zona urbana."
+    },
+    {
+      "id": "NAC-51-E1",
+      "nivel": "Nacional",
+      "norma": "Ley Nacional N° 24.449 - Art. 51 inc. e)",
+      "modulo": "Velocidades",
+      "grafico": "ICONO_CRUCE",
+      "enunciado": "Al aproximarse y cruzar una encrucijada urbana sin semáforos, ¿cuál es la velocidad máxima precautoria?",
+      "respuesta_correcta": "30 km/h",
+      "distractores": ["20 km/h", "40 km/h", "La misma velocidad de la calle por la que circula"],
+      "validacion_legal": "El Art. 51 inc. e) dispone que en encrucijadas urbanas sin semáforo la velocidad nunca debe superar los 30 km/h."
+    },
+    {
+      "id": "MUN-ALC-01",
+      "nivel": "Municipal",
+      "norma": "Ordenanza Municipal N° 7.302 (Corrientes Capital)",
+      "modulo": "Alcoholemia",
+      "grafico": "ICONO_ALCOHOL",
+      "enunciado": "Según la normativa vigente en la Ciudad de Corrientes, ¿cuál es el límite de alcohol en sangre permitido para conducir una motocicleta de hasta 150 cc?",
+      "respuesta_correcta": "0,0 gramos por litro (Alcohol Cero)",
+      "distractores": ["0,2 gramos por litro", "0,5 gramos por litro", "0,1 gramos por litro"],
+      "validacion_legal": "La Ordenanza N° 7.302 establece tolerancia cero (0,0 g/l) para todo tipo de vehículos en el ejido urbano de Corrientes Capital."
+    },
+    {
+      "id": "NAC-41-01",
+      "nivel": "Nacional",
+      "norma": "Ley Nacional N° 24.449 - Art. 41",
+      "modulo": "Reglas y Principiantes",
+      "grafico": "ICONO_CRUCE",
+      "enunciado": "En una esquina sin semáforos ni señalización de prioridad, usted circula en moto por una calle asfaltada y por su izquierda viene un auto por calle de tierra. ¿Quién tiene prioridad?",
+      "respuesta_correcta": "Usted (la moto), porque la prioridad de la derecha se pierde frente a quien circula por vía pavimentada.",
+      "distractores": [
+        "El automóvil, porque siempre tiene prioridad quien viene por la izquierda en calle de tierra.",
+        "El automóvil, por ser un vehículo de mayor porte.",
+        "Ninguno; ambos deben detenerse a cero y hacer señas de luces."
+      ],
+      "validacion_legal": "Art. 41 inc. d) Ley 24.449: La prioridad del que viene por la derecha cede cuando se circula por una vía de tierra frente a una pavimentada."
+    },
+    {
+      "id": "NAC-40-J",
+      "nivel": "Nacional",
+      "norma": "Ley Nacional N° 24.449 - Art. 40 inc. j) y Art. 48",
+      "modulo": "Seguridad y Requisitos",
+      "grafico": "ICONO_CASCO",
+      "enunciado": "Al circular en motocicleta con un acompañante en Corrientes, ¿quiénes deben llevar casco reglamentario homologado y abrochado?",
+      "respuesta_correcta": "Tanto el conductor como el acompañante, sin excepción.",
+      "distractores": [
+        "Únicamente el conductor; para el acompañante es opcional en zona urbana.",
+        "Solo el conductor si la motocicleta es de cilindrada menor a 150 cc.",
+        "Ambos, pero solo cuando circulan por avenidas o rutas."
+      ],
+      "validacion_legal": "El Art. 40 inc. j) exige que los ocupantes de motovehículos lleven puestos cascos normalizados y debidamente sujetos."
+    },
+    {
+      "id": "MUN-3202-EST",
+      "nivel": "Municipal",
+      "norma": "Ordenanza Municipal N° 3.202 - Código de Tránsito Corrientes",
+      "modulo": "Seguridad y Requisitos",
+      "grafico": "ICONO_LICENCIA",
+      "enunciado": "En el microcentro de la Ciudad de Corrientes, ¿dónde deben estacionar las motocicletas?",
+      "respuesta_correcta": "Únicamente en los sectores demarcados exclusivamente para motovehículos, a 45° o según indique la demarcación.",
+      "distractores": [
+        "Sobre la vereda, siempre que quede 1 metro libre para peatones.",
+        "En cualquier espacio libre entre dos automóviles paralelos al cordón sin pagar estacionamiento.",
+        "Atadas a postes de alumbrado público fuera de la calzada."
+      ],
+      "validacion_legal": "El Código de Tránsito Municipal prohíbe estacionar motos sobre las aceras y exige el uso de dársenas exclusivas demarcadas en zona céntrica."
+    },
+    {
+      "id": "NAC-SEN-R27",
+      "nivel": "Nacional",
+      "norma": "Decreto N° 779/95 - Anexo L (Señal R.27)",
+      "modulo": "Señales Viales",
+      "grafico": "PARE",
+      "enunciado": "Observa la señal octogonal roja mostrada a la izquierda. ¿Qué obligación impone al conductor de una motocicleta?",
+      "respuesta_correcta": "Detener por completo la marcha antes de la línea de detención, aunque no circulen vehículos por la vía transversal.",
+      "distractores": [
+        "Reducir la velocidad a 20 km/h y cruzar si no vienen autos.",
+        "Tocar bocina para advertir el cruce y continuar.",
+        "Ceder el paso únicamente si se aproxima transporte público."
+      ],
+      "validacion_legal": "Señal Reglamentaria R.27 (PARE): Impone la detención total y obligatoria del vehículo antes de ingresar a la intersección."
+    },
+    {
+      "id": "NAC-SEN-R28",
+      "nivel": "Nacional",
+      "norma": "Decreto N° 779/95 - Anexo L (Señal R.28)",
+      "modulo": "Señales Viales",
+      "grafico": "CEDA",
+      "enunciado": "Frente a la señal triangular invertida dibujada en pantalla, ¿cuál es la conducta correcta?",
+      "respuesta_correcta": "Disminuir la velocidad y ceder el paso a todo vehículo que circule por la vía a la que se incorpora, deteniéndose si es necesario.",
+      "distractores": [
+        "Detenerse obligatoriamente a cero durante 5 segundos aunque la vía esté despejada.",
+        "Acelerar para incorporarse rápidamente al flujo vehicular.",
+        "Mantener la velocidad porque la señal otorga prioridad de paso."
+      ],
+      "validacion_legal": "Señal Reglamentaria R.28 (CEDA EL PASO): Obliga a ceder prioridad al tránsito transversal sin exigir detención total si el paso está libre."
+    },
+    {
+      "id": "NAC-SEN-P24",
+      "nivel": "Nacional",
+      "norma": "Decreto N° 779/95 - Anexo L (Señal P.24) y Ley 24.449 Art. 51",
+      "modulo": "Señales Viales",
+      "grafico": "ESCUELA",
+      "enunciado": "La señal preventiva amarilla de la izquierda advierte proximidad de zona escolar. ¿A qué velocidad máxima debe circular en horarios de entrada o salida?",
+      "respuesta_correcta": "A no más de 20 km/h.",
+      "distractores": ["A no más de 30 km/h.", "A no más de 40 km/h.", "A paso de hombre (5 km/h)."],
+      "validacion_legal": "Señal Preventiva P.24 combinada con Art. 51 inc. e) Ley 24.449: En proximidad de establecimientos escolares la máxima es de 20 km/h."
+    }
+  ]
+}
