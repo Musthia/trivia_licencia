@@ -9,7 +9,7 @@ __pycache__/
 *.rar
 *.bat
 *.mbox
-*.pdf
+#*.pdf
 *.csv
 *.xlsx
                                     
@@ -22,7 +22,7 @@ lib/
 bin/
 scripts/
 include/
-recursos/
+#recursos/
 pdf_email/
 pyvenv.cfg
 

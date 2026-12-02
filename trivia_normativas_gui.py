@@ -16,6 +16,8 @@ DE TRÁNSITO, siguiendo la arquitectura desacoplada de las guías del proyecto
   * Filtro por jurisdicción (Nacional / Provincial / Municipal) y por norma.
   * Botón **Recargar normativas**: re-lee ``recursos`` en caliente.
   * Generación dinámica en cada ronda (mezcla de opciones y orden).
+  * Botón **Trivia de señales**: abre el módulo visual ``trivia_moto.py``
+    con las 140 imágenes y definiciones de ``recursos/senales.json``.
 
 Ejecutar:  python trivia_normativas_gui.py
 """
@@ -29,10 +31,12 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 
 import normativa_ingesta as ni
+import trivia_moto
 
 BASE_DIR = Path(__file__).resolve().parent
 CARPETA_RECURSOS = BASE_DIR / "recursos"
 CORPUS_JSON = BASE_DIR / "normativa_corpus.json"
+BANCO_JSON = BASE_DIR / "banco_preguntas.json"
 
 COLOR_FONDO = "#f4f6f9"
 COLOR_HEADER = "#1e3a8a"
@@ -42,11 +46,7 @@ COLOR_OK_BG = "#dcfce7"
 COLOR_MAL = "#b91c1c"
 COLOR_MAL_BG = "#fee2e2"
 
-TIPO_LABEL = {
-    "fuente": "¿De qué norma proviene?",
-    "articulo": "¿En qué artículo?",
-    "dato": "Dato numérico",
-}
+
 
 
 class TriviaNormativasApp:
@@ -59,6 +59,7 @@ class TriviaNormativasApp:
 
         # ---- estado ----
         self.docs: list = []
+        self.banco: list = []
         self.todas_preguntas: list = []
         self.mazo: list = []
         self.pregunta_actual = None
@@ -69,6 +70,10 @@ class TriviaNormativasApp:
 
         self.filtro_jurisdiccion = tk.StringVar(value="Todas")
         self.filtro_norma = tk.StringVar(value="Todas las normativas")
+
+        # ventana independiente del módulo visual de señales
+        self.ventana_senales: tk.Toplevel | None = None
+        self.app_senales: trivia_moto.TriviaMotoApp | None = None
 
         self.crear_widgets()
         self.recargar_normativas(inicial=True)
@@ -90,6 +95,14 @@ class TriviaNormativasApp:
             fg="#bfdbfe", bg=COLOR_HEADER,
         )
         self.lbl_puntaje.pack(side="right")
+
+        self.btn_senales = tk.Button(
+            header, text="🛵 Trivia de señales", font=("Segoe UI", 9, "bold"),
+            bg="#0f766e", fg="white", activebackground="#115e59",
+            activeforeground="white", relief="flat", padx=12, pady=4,
+            cursor="hand2", command=self.abrir_trivia_senales,
+        )
+        self.btn_senales.pack(side="right", padx=(0, 14))
 
         # barra de filtros
         barra = tk.Frame(self.root, bg=COLOR_FONDO, padx=18, pady=8)
@@ -185,6 +198,52 @@ class TriviaNormativasApp:
         self.btn_siguiente.pack(side="right")
 
     # ------------------------------------------------------------------
+    # Módulo visual de señales
+    # ------------------------------------------------------------------
+    def abrir_trivia_senales(self):
+        """Abre (o recupera) la trivia visual de señales en una ventana propia."""
+
+        if self.ventana_senales is not None:
+            try:
+                if self.ventana_senales.winfo_exists():
+                    self.ventana_senales.deiconify()
+                    self.ventana_senales.lift()
+                    self.ventana_senales.focus_force()
+                    return
+            except tk.TclError:
+                pass
+            self.ventana_senales = None
+            self.app_senales = None
+
+        ventana = tk.Toplevel(self.root)
+        ventana.withdraw()
+        try:
+            app = trivia_moto.TriviaMotoApp(ventana)
+        except Exception as e:  # noqa: BLE001
+            ventana.destroy()
+            messagebox.showerror(
+                "Trivia de señales",
+                f"No se pudo abrir la trivia visual de señales:\n{e}",
+            )
+            return
+
+        self.ventana_senales = ventana
+        self.app_senales = app
+        ventana.protocol("WM_DELETE_WINDOW", self.cerrar_trivia_senales)
+        ventana.deiconify()
+        ventana.lift()
+        ventana.focus_force()
+
+    def cerrar_trivia_senales(self):
+        if self.ventana_senales is not None:
+            try:
+                self.ventana_senales.destroy()
+            except tk.TclError:
+                pass
+        self.ventana_senales = None
+        self.app_senales = None
+
+    # ------------------------------------------------------------------
     # Carga de normativas + generación
     # ------------------------------------------------------------------
     def recargar_normativas(self, inicial: bool = False):
@@ -192,8 +251,10 @@ class TriviaNormativasApp:
         self.root.update_idletasks()
         try:
             self.docs = ni.cargar_normativas_o_corpus(CARPETA_RECURSOS, CORPUS_JSON)
+            self.banco = ni.cargar_banco(BANCO_JSON)
         except Exception as e:  # noqa: BLE001
             self.docs = []
+            self.banco = []
             messagebox.showerror("Error de ingesta",
                                  f"No se pudieron leer las normativas:\n{e}")
         finally:
@@ -204,6 +265,11 @@ class TriviaNormativasApp:
                 "Sin normativas",
                 "No se encontraron PDF/DOCX en 'recursos' ni corpus JSON.\n"
                 "Coloca documentos en la carpeta 'recursos' y pulsa 'Recargar normativas'.",
+            )
+        elif not self.banco:
+            messagebox.showwarning(
+                "Sin banco de preguntas",
+                "No se encontró 'banco_preguntas.json' o está vacío.",
             )
 
         nombres = ["Todas las normativas"] + sorted(d.nombre for d in self.docs)
@@ -225,8 +291,9 @@ class TriviaNormativasApp:
         return docs
 
     def regenerar_banco(self):
-        docs = self._docs_filtrados() or self.docs
-        self.todas_preguntas = ni.generar_preguntas(docs, seed=self.rng.randrange(10**9))
+        docs = self._docs_filtrados()
+        self.todas_preguntas = ni.generar_preguntas(
+            docs, self.banco, seed=self.rng.randrange(10**9))
         self.mazo = []
 
     def nueva_ronda(self):
@@ -255,7 +322,7 @@ class TriviaNormativasApp:
 
         self.pregunta_actual = self.mazo.pop()
         p = self.pregunta_actual
-        self.lbl_tipo.config(text=TIPO_LABEL.get(p.tipo, p.tipo))
+        self.lbl_tipo.config(text=f"Tema: {p.categoria}")
         self.lbl_pregunta.config(text=p.enunciado)
         art = f" · {p.articulo}" if p.articulo else ""
         jur = f" · {p.jurisdiccion}" if p.jurisdiccion else ""
@@ -284,13 +351,15 @@ class TriviaNormativasApp:
             self.puntaje += 1
         self._actualizar_puntaje()
 
-        # pintar botones
+        # pintar botones (la opción correcta se toma de la verificación, no del flag)
+        respaldadas = resultado.get("opciones_respaldadas") or []
+        indice_ok = respaldadas[0] if len(respaldadas) == 1 else p.correcta
         for i, btn in enumerate(self.botones_opciones):
             btn.config(state="disabled")
             if i == indice_elegido:
                 btn.config(bg=COLOR_OK_BG if correcta else COLOR_MAL_BG,
                            fg=COLOR_OK if correcta else COLOR_MAL)
-            if not correcta and i == p.correcta:
+            if not correcta and i == indice_ok:
                 btn.config(bg=COLOR_OK_BG, fg=COLOR_OK)
 
         # feedback con fundamento verificable
@@ -301,8 +370,8 @@ class TriviaNormativasApp:
             encabezado = "✘ INCORRECTA."
             tag = "mal"
         correcta_txt = resultado["correcta_valor"] or p.opciones[p.correcta]
-        ver = "✔ verificado contra el texto original" if resultado["verificacion_textual"] \
-            else "⚠ no se pudo verificar textualmente"
+        ver = "✔ opción respaldada por la cita textual de la norma" \
+            if resultado["verificacion_textual"] else "⚠ no se pudo verificar textualmente"
         art = f" · {resultado['articulo']}" if resultado["articulo"] else ""
         fundamento = (
             f"Respuesta correcta: {correcta_txt}\n"

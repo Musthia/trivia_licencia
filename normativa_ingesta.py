@@ -9,16 +9,16 @@ Capa de datos para la trivia de normativas de tránsito.
   (PDF con pypdf, Word .docx con python-docx; si no están instalados,
   cae a un corpus JSON previamente generado: ``normativa_corpus.json``).
 - Segmenta por artículos (ARTICULO Nº / Art. N).
-- Genera preguntas de opción múltiple verificables contra la fuente.
-- ``validar_respuesta_contra_fuente`` re-verifica, al responder, que la
-  respuesta correcta coincide con el texto original del documento
+- Carga ``banco_preguntas.json``: preguntas concretas de interpretación
+  redactadas a partir de las normas (no consultas de fragmentos).
+- ``generar_preguntas`` valida cada pregunta contra el texto real:
+  la cita textual debe existir y exactamente una de las claves de las
+  opciones debe estar respaldada por esa cita.
+- ``validar_respuesta_contra_fuente`` re-verifica, al responder, cuál es la
+  única opción respaldada por la cita de la norma
   (siguiendo la guía ``guia_trivia_corrientes_app.py.txt``).
 
-Tipos de pregunta generados (todos con 4 opciones):
-  * ``fuente``   : ¿de qué norma proviene este fragmento textual?
-  * ``articulo`` : ¿en qué artículo de tal norma se encuentra este fragmento?
-  * ``dato``     : completar un dato numérico real (km/h) verificado en la fuente.
-
+Cada pregunta tiene 4 opciones: una correcta y tres distractores falsos.
 La corrección NO es un flag inventado: se re-deriva del texto original.
 """
 
@@ -60,10 +60,6 @@ ART_RE = re.compile(
     re.I,
 )
 
-KMH_RE = re.compile(r"(\d+(?:[.,]\d+)?)\s*km/h", re.I)
-
-SENTENCIA_SPLIT_RE = re.compile(r"(?<=[.;:!?])\s+(?=[A-ZÁÉÍÓÚÑ0-9¿¡\"“(])")
-
 # ---------------------------------------------------------------------------
 # Modelos
 # ---------------------------------------------------------------------------
@@ -95,14 +91,15 @@ class Documento:
 
 @dataclass
 class Pregunta:
-    tipo: str                       # fuente | articulo | dato
+    tipo: str                       # interpretacion
     enunciado: str
-    opciones: list                  # 4 strings
-    correcta: int                   # índice 0..3 (se re-verifica igual)
-    fundamento: str                 # cita textual real
+    opciones: list                  # 4 strings (1 correcta + 3 falsas)
+    correcta: int                   # índice 0..3 (se re-verifica contra la cita)
+    fundamento: str                 # cita textual real de la norma
     documento: str                  # nombre legible
     articulo: str                   # etiqueta o ""
     jurisdiccion: str = ""
+    categoria: str = "Normativa"
     # datos internos para re-verificar contra la fuente:
     verificacion: dict = field(default_factory=dict)
 
@@ -284,210 +281,140 @@ def cargar_normativas(carpeta) -> list:
     return docs
 
 # ---------------------------------------------------------------------------
-# Selección de excerpts de calidad (siempre substring EXACTO de la fuente)
+# Banco de preguntas de interpretación normativa
 # ---------------------------------------------------------------------------
 
-def _texto_calidad(t: str, minimo: int = 60, maximo: int = 320) -> bool:
-    if not (minimo <= len(t) <= maximo):
-        return False
-    if re.search(r"\.{3,}", t):
-        return False
-    letras = re.findall(r"[a-záéíóúñA-ZÁÉÍÓÚÑ]", t)
-    if len(letras) < 25:
-        return False
-    digitos = len(re.findall(r"\d", t))
-    if digitos / max(len(t), 1) > 0.30:
-        return False
-    # descartar encabezados en MAYÚSCULAS puros
-    sin_dig = re.sub(r"[^A-ZÁÉÍÓÚÑa-záéíóúñ ]", "", t).strip()
-    if sin_dig and sin_dig.upper() == sin_dig and len(sin_dig.split()) <= 6:
-        return False
-    return True
+def cargar_banco(ruta_banco) -> list:
+    """Carga la lista de preguntas redactadas (banco_preguntas.json)."""
+    data = json.loads(Path(ruta_banco).read_text(encoding="utf-8"))
+    if isinstance(data, dict):
+        return data.get("preguntas", [])
+    return data
 
 
-def _excerpto(cuerpo: str, minimo: int = 60, maximo: int = 260) -> str | None:
-    """Extrae una oración/fragmento contiguo de calidad de `cuerpo` (substring real)."""
-    cuerpo = cuerpo.strip()
-    # quitar encabezado de artículo inicial tipo 'VELOCIDAD MAXIMA.' si sobra texto
-    candidatos = SENTENCIA_SPLIT_RE.split(cuerpo)
-    for cand in candidatos:
-        cand = cand.strip()
-        if len(cand) > maximo:
-            cand = cand[:maximo].rsplit(" ", 1)[0].rstrip(" ,;:.")
-            # cortar por espacio mantiene substring contiguo
-        # descartar fragmentos que terminan a mitad de enumeración
-        if cand.endswith(":") or cand.endswith(",") or cand.endswith(";"):
+def _clave_presente(clave: str, texto_norm: str) -> bool:
+    """
+    Indica si la clave (hecho afirmado por una opción) aparece en el texto.
+    Para valores numéricos se exigen límites de dígito (evita 40 dentro de 140).
+    """
+    clave_n = normalizar(clave)
+    if not clave_n:
+        return False
+    patron = re.escape(clave_n)
+    if re.search(r"\d", clave_n):
+        patron = r"(?<![\d.,])" + patron + r"(?![\d])"
+    else:
+        patron = r"(?<!\w)" + patron + r"(?!\w)"
+    return re.search(patron, texto_norm, re.I) is not None
+
+
+def _sin_encabezado_articulo(texto_n: str) -> str:
+    """Quita el encabezado 'ARTICULO N...' del comienzo de una cita normalizada."""
+    limpio = re.sub(
+        r"^\s*(?:articulo|art\.?)\s*[\do]+(?:\s*bis)?\s*[.\-—–:;]*\s*",
+        "",
+        texto_n,
+        count=1,
+        flags=re.I,
+    )
+    return limpio.lstrip(" -—–.:;,")
+
+
+def _existe_articulo_con_cita(doc: Documento, articulo: str, cita_n: str) -> bool:
+    num = _extraer_num_articulo(articulo)
+    if num is None:
+        return True
+    cita_sin_encabezado = _sin_encabezado_articulo(cita_n)
+    for a in doc.articulos:
+        if a.numero != num:
             continue
-        if _texto_calidad(cand, minimo, maximo + 60) and _es_substring(cand, cuerpo):
-            return cand
-    # fallback: fragmento contiguo del inicio
-    if len(cuerpo) >= minimo:
-        frag = cuerpo[:maximo].rsplit(" ", 1)[0].rstrip(" ,;.")
-        if len(frag) >= minimo and _es_substring(frag, cuerpo):
-            return frag
-    return None
+        texto_articulo = normalizar(a.texto).lstrip(" -—–.:;,")
+        if cita_n in texto_articulo:
+            return True
+        # la cita suele incluir el encabezado "ARTICULO N.-" que el segmentador
+        # no conserva dentro del cuerpo del artículo
+        if cita_sin_encabezado and cita_sin_encabezado in texto_articulo:
+            return True
+    return False
 
 
-def _es_substring(frag: str, base: str) -> bool:
-    return normalizar(frag) in normalizar(base)
+def generar_preguntas(docs: list, banco, seed: int | None = None) -> list:
+    """
+    Convierte el banco de preguntas (interpretación de las normas) en preguntas
+    listas para la trivia, validando cada una contra el texto real:
 
-# ---------------------------------------------------------------------------
-# Generación de preguntas (siempre verificables)
-# ---------------------------------------------------------------------------
+      1. La cita textual debe existir en el documento de origen.
+      2. Exactamente UNA de las claves debe estar respaldada por la cita: la
+         que corresponde a la opción marcada como correcta. Si la cita respalda
+         dos opciones (ambigua) o ninguna, la pregunta se descarta.
+      3. Se mezclan las 4 opciones conservando claves y respuesta correcta.
 
-def _articulos_utiles(doc: Documento, minimo: int = 80) -> list:
-    return [a for a in doc.articulos if len(a.texto.strip()) >= minimo]
-
-
-def generar_preguntas(docs: list, cantidad: int | None = None, seed: int | None = None) -> list:
-    """Genera preguntas de 4 opciones ancladas a texto real de `docs`."""
+    También se acepta una ruta a un JSON de banco.
+    """
     rng = random.Random(seed)
+    if isinstance(banco, (str, Path)):
+        banco = cargar_banco(banco)
+
+    por_nombre = {d.nombre: d for d in docs}
     preguntas = []
 
-    nombres = [d.nombre for d in docs]
-    juris = {d.nombre: d.jurisdiccion for d in docs}
-    norm_docs = {d.nombre: d.texto_normalizado() for d in docs}
+    for entrada in banco:
+        doc = por_nombre.get(entrada.get("norma"))
+        if doc is None:
+            continue
+        cita = (entrada.get("cita") or "").strip()
+        if not cita:
+            continue
+        cita_n = normalizar(cita)
+        if cita_n not in doc.texto_normalizado():
+            continue
 
-    # pool numérico global de km/h (distractores reales, forma literal de la fuente)
-    valores_kmh = sorted({m.group(1) for d in docs for m in KMH_RE.finditer(d.texto)})
+        opciones = list(entrada.get("opciones") or [])
+        claves = list(entrada.get("claves") or opciones)
+        try:
+            correcta = int(entrada["correcta"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if len(opciones) != 4 or len(claves) != 4 or not (0 <= correcta < 4):
+            continue
 
-    # unidades de excerpt por documento
-    pool = []  # (doc, articulo|None, excerpt)
-    for d in docs:
-        arts = _articulos_utiles(d)
-        fuentes_texto = arts if arts else [Articulo(d.nombre, None, "(sin número)", d.texto)]
-        for a in fuentes_texto:
-            exc = _excerpto(a.texto)
-            if exc and normalizar(exc) in norm_docs[d.nombre]:
-                pool.append((d, a, exc))
+        # la cita debe respaldar únicamente la opción correcta
+        respaldadas = [i for i, k in enumerate(claves) if _clave_presente(k, cita_n)]
+        if respaldadas != [correcta]:
+            continue
 
-    rng.shuffle(pool)
+        articulo = (entrada.get("articulo") or "").strip()
+        # si el banco informa un artículo, la cita debería estar en ese artículo
+        if articulo and doc.articulos and not _existe_articulo_con_cita(doc, articulo, cita_n):
+            continue
 
-    # normalizados de artículos por documento (cache para checks rápidos)
-    arts_norm_doc = {id(a): normalizar(a.texto) for d in docs for a in d.articulos}
+        orden = list(range(4))
+        rng.shuffle(orden)
+        opciones_sh = [opciones[i] for i in orden]
+        claves_sh = [claves[i] for i in orden]
+        correcta_sh = orden.index(correcta)
 
-    # numeros de articulo por documento para distractores + chequeo de unicidad
-    nums_por_doc = {}
-    for d in docs:
-        nums = [a.numero for a in _articulos_utiles(d) if a.numero is not None]
-        nums_por_doc[d.nombre] = nums
-
-    for d, a, exc in pool:
-        exc_n = normalizar(exc)
-
-        # ---- TIPO 'fuente': ¿de qué norma proviene el fragmento? ----
-        if len(nombres) >= 4:
-            # el excerpt debe ser exclusivo del documento
-            otros = [n for n in nombres if n != d.nombre]
-            if not any(exc_n in norm_docs[n] for n in otros):
-                distractores = rng.sample(otros, 3)
-                opciones = [d.nombre] + distractores
-                rng.shuffle(opciones)
-                correcta = opciones.index(d.nombre)
-                preguntas.append(Pregunta(
-                    tipo="fuente",
-                    enunciado=("¿De cuál de las siguientes normativas está extraído "
-                               "textualmente el siguiente fragmento?\n\n"
-                               f"«{exc}»"),
-                    opciones=opciones,
-                    correcta=correcta,
-                    fundamento=exc,
-                    documento=d.nombre,
-                    articulo=a.etiqueta if a.numero is not None else "",
-                    jurisdiccion=juris.get(d.nombre, ""),
-                    verificacion={"tipo": "fuente", "excerpto": exc,
-                                  "documento": d.nombre, "correcta_valor": d.nombre},
-                ))
-
-        # ---- TIPO 'articulo': ¿en qué artículo se encuentra? ----
-        if a.numero is not None:
-            nums = nums_por_doc.get(d.nombre, [])
-            unico = nums.count(a.numero) == 1
-            # el excerpt no debe aparecer en otro artículo del mismo documento
-            en_otros_arts = any(
-                x is not a and exc_n in arts_norm_doc[id(x)]
-                for x in d.articulos
-            )
-            otras_nums = sorted({n for n in nums if n != a.numero})
-            if unico and not en_otros_arts and len(otras_nums) >= 3:
-                distractores = [f"Art. {n}" for n in rng.sample(otras_nums, 3)]
-                correcta_etq = f"Art. {a.numero}"
-                opciones = [correcta_etq] + distractores
-                rng.shuffle(opciones)
-                correcta = opciones.index(correcta_etq)
-                preguntas.append(Pregunta(
-                    tipo="articulo",
-                    enunciado=("¿En qué artículo de la norma "
-                               f"«{d.nombre}» se encuentra el siguiente fragmento?\n\n"
-                               f"«{exc}»"),
-                    opciones=[f"{o} de {d.nombre}" for o in opciones],
-                    correcta=correcta,
-                    fundamento=exc,
-                    documento=d.nombre,
-                    articulo=correcta_etq,
-                    jurisdiccion=juris.get(d.nombre, ""),
-                    verificacion={"tipo": "articulo", "excerpto": exc,
-                                  "documento": d.nombre, "correcta_valor": correcta_etq},
-                ))
-
-    # ---- TIPO 'dato': completar dato numérico real (km/h) ----
-    KMH_NUM_RE = re.compile(r"(?P<num>\d+(?:[.,]\d+)?)(?P<sp>\s*)km/h", re.I)
-    for d in docs:
-        arts = _articulos_utiles(d) or [Articulo(d.nombre, None, "", d.texto)]
-        for a in arts:
-            for m in KMH_NUM_RE.finditer(a.texto):
-                valor = m.group("num")  # forma literal en la fuente
-                # oración contenedora (contigua en la fuente)
-                ini = max(a.texto.rfind(".", 0, m.start()), a.texto.rfind("\n", 0, m.start())) + 1
-                fin = a.texto.find(".", m.end())
-                fin = len(a.texto) if fin == -1 else fin + 1
-                oracion = a.texto[ini:fin].strip()
-                if len(oracion) < 25 or len(oracion) > 320:
-                    continue
-                # evitar ambigüedad: una sola ocurrencia km/h y el valor no repetido
-                if len(KMH_NUM_RE.findall(oracion)) != 1:
-                    continue
-                if oracion.count(valor) != 1:
-                    continue
-                if normalizar(oracion) not in norm_docs[d.nombre]:
-                    continue
-                # posición del número dentro de la oración recortada
-                # localizar el número en `oracion`
-                mm = KMH_NUM_RE.search(oracion)
-                if not mm or mm.group("num") != valor:
-                    continue
-                num_start = mm.start("num")
-                num_end = mm.end("num")
-                con_blank = oracion[:num_start] + "____" + oracion[num_end:]
-                distract_pool = [v for v in valores_kmh if v != valor]
-                if len(distract_pool) < 3:
-                    continue
-                distractores = rng.sample(distract_pool, 3)
-                opciones = [valor] + distractores
-                rng.shuffle(opciones)
-                correcta = opciones.index(valor)
-                preguntas.append(Pregunta(
-                    tipo="dato",
-                    enunciado=("Completa con el dato correcto de la norma "
-                               f"«{d.nombre}»"
-                               + (f" ({a.etiqueta})" if a.numero is not None else "")
-                               + f":\n\n«{con_blank}»"),
-                    opciones=opciones,
-                    correcta=correcta,
-                    fundamento=oracion,
-                    documento=d.nombre,
-                    articulo=a.etiqueta if a.numero is not None else "",
-                    jurisdiccion=juris.get(d.nombre, ""),
-                    verificacion={"tipo": "dato", "oracion": oracion,
-                                  "oracion_blank": con_blank,
-                                  "documento": d.nombre, "correcta_valor": valor,
-                                  "marca": "____"},
-                ))
+        preguntas.append(Pregunta(
+            tipo="interpretacion",
+            categoria=entrada.get("categoria", "Normativa"),
+            enunciado=entrada["enunciado"].strip(),
+            opciones=opciones_sh,
+            correcta=correcta_sh,
+            fundamento=cita,
+            documento=doc.nombre,
+            articulo=articulo,
+            jurisdiccion=doc.jurisdiccion,
+            verificacion={
+                "tipo": "interpretacion",
+                "cita": cita,
+                "claves": claves_sh,
+                "documento": doc.nombre,
+            },
+        ))
 
     rng.shuffle(preguntas)
-    if cantidad is not None:
-        preguntas = preguntas[:cantidad]
     return preguntas
+
 
 # ---------------------------------------------------------------------------
 # VALIDACIÓN REAL CONTRA LA FUENTE (no un flag hardcodeado)
@@ -497,84 +424,56 @@ def validar_respuesta_contra_fuente(pregunta: Pregunta, indice_elegido: int, doc
     """
     Re-verifica la respuesta elegida contra el texto ORIGINAL del documento.
 
+    La corrección se re-deriva de la fuente: se busca la cita textual en el
+    documento y se comprueba cuál de las claves de las opciones está respaldada
+    por esa cita. La opción elegida es correcta sólo si es la única respaldada.
+
     Devuelve dict con:
-      correcta: bool (re-derivada de la fuente, no del flag almacenado)
-      elegida, correcta_valor, fundamento, documento, articulo,
-      verificacion_textual: bool (el fragmento existe en la fuente),
-      detalle: str
+      correcta, elegida, correcta_valor, fundamento, documento, articulo,
+      jurisdiccion, tipo, verificacion_textual, opciones_respaldadas,
+      coincide_flag_almacenado y detalle.
     """
     ver = pregunta.verificacion or {}
-    elegida = pregunta.opciones[indice_elegido]
+    elegida = pregunta.opciones[indice_elegido] if 0 <= indice_elegido < len(pregunta.opciones) else ""
 
     doc = next((d for d in docs if d.nombre == pregunta.documento), None)
     texto_doc = doc.texto_normalizado() if doc else ""
+    cita = ver.get("cita", pregunta.fundamento)
+    cita_n = normalizar(cita)
+    claves = ver.get("claves") or []
 
-    tipo = ver.get("tipo", pregunta.tipo)
-    correcta_valor = ver.get("correcta_valor", "")
-    verificacion_textual = False
-    correcta = False
-    detalle = ""
+    verificacion_textual = bool(texto_doc) and cita_n in texto_doc
+    respaldadas = [i for i, k in enumerate(claves) if _clave_presente(k, cita_n)]
 
-    if tipo == "fuente":
-        exc = normalizar(ver.get("excerpto", pregunta.fundamento))
-        verificacion_textual = bool(texto_doc) and exc in texto_doc
-        # el excerpt no puede pertenecer a otra norma
-        en_otros = any(
-            exc in d.texto_normalizado() for d in docs if d.nombre != pregunta.documento
-        )
-        correcta = verificacion_textual and not en_otros and elegida == correcta_valor
-        detalle = ("El fragmento existe textualmente solo en esta norma."
-                   if verificacion_textual and not en_otros
-                   else "No se pudo verificar el fragmento en la fuente.")
-
-    elif tipo == "articulo":
-        exc = normalizar(ver.get("excerpto", pregunta.fundamento))
-        verificacion_textual = bool(texto_doc) and exc in texto_doc
-        num_elegido = _extraer_num_articulo(elegida)
-        num_real = _extraer_num_articulo(correcta_valor)
-        # re-localizar el artículo que contiene el excerpt en la fuente
-        art_real = None
-        if doc:
-            for a in doc.articulos:
-                if exc and exc in normalizar(a.texto):
-                    art_real = a.numero
-                    break
-        if art_real is not None:
-            num_real = art_real
-        correcta = (verificacion_textual and num_elegido is not None
-                    and num_real is not None and num_elegido == num_real)
-        detalle = (f"El fragmento se localiza en Art. {num_real} de la norma."
-                   if verificacion_textual else "No se pudo verificar el fragmento.")
-
-    elif tipo == "dato":
-        oracion = ver.get("oracion", pregunta.fundamento)
-        oracion_blank = ver.get("oracion_blank", oracion)
-        marca = ver.get("marca", "____")
-        verificacion_textual = normalizar(oracion) in texto_doc
-        # reconstruir la oración insertando la respuesta elegida y verificar en la fuente
-        reconstruida = oracion_blank.replace(marca, elegida, 1)
-        recon_ok = normalizar(reconstruida) in texto_doc
-        correcta = verificacion_textual and recon_ok
-        detalle = ("El dato completado reconstruye una oración textual de la norma."
-                   if correcta else "El dato no reconstruye la oración original de la norma.")
-
+    if len(respaldadas) == 1:
+        indice_real = respaldadas[0]
+        correcta = verificacion_textual and indice_elegido == indice_real
+        detalle = ("La opción correcta se desprende de la cita textual de la norma; "
+                   "las demás no están respaldadas por el texto.")
+    elif len(respaldadas) > 1:
+        indice_real = pregunta.correcta
+        correcta = False
+        detalle = ("La cita respalda más de una opción: la pregunta es ambigua. "
+                   "Se recomienda revisar el banco.")
     else:
-        correcta = elegida == pregunta.opciones[pregunta.correcta]
+        indice_real = pregunta.correcta
+        correcta = False
+        detalle = "No se pudo verificar la cita en el documento de origen."
 
-    # cross-check contra el flag almacenado (deben coincidir; manda la fuente)
-    coincide_flag = (indice_elegido == pregunta.correcta)
+    correcta_valor = pregunta.opciones[indice_real] if pregunta.opciones else ""
 
     return {
         "correcta": bool(correcta),
         "elegida": elegida,
         "correcta_valor": correcta_valor,
-        "fundamento": pregunta.fundamento,
+        "fundamento": cita,
         "documento": pregunta.documento,
         "articulo": pregunta.articulo,
         "jurisdiccion": pregunta.jurisdiccion,
-        "tipo": tipo,
+        "tipo": ver.get("tipo", pregunta.tipo),
         "verificacion_textual": bool(verificacion_textual),
-        "coincide_flag_almacenado": bool(coincide_flag),
+        "opciones_respaldadas": respaldadas,
+        "coincide_flag_almacenado": bool(indice_elegido == pregunta.correcta),
         "detalle": detalle,
     }
 
@@ -582,6 +481,7 @@ def validar_respuesta_contra_fuente(pregunta: Pregunta, indice_elegido: int, doc
 def _extraer_num_articulo(texto: str) -> int | None:
     m = re.search(r"\d+", texto or "")
     return int(m.group(0)) if m else None
+
 
 # ---------------------------------------------------------------------------
 # Corpus JSON (fuente única de verdad / caché; funciona sin pypdf/docx)
@@ -622,20 +522,27 @@ def cargar_normativas_o_corpus(carpeta, corpus_json) -> list:
 
 
 # ---------------------------------------------------------------------------
-# CLI: regenerar corpus
+# CLI: regenerar corpus y validar el banco de preguntas
 # ---------------------------------------------------------------------------
 
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
     carpeta = argv[0] if argv else "recursos"
     salida = argv[1] if len(argv) > 1 else "normativa_corpus.json"
+    banco = argv[2] if len(argv) > 2 else "banco_preguntas.json"
     docs = cargar_normativas(carpeta)
     guardar_corpus(docs, salida)
     print(f"{len(docs)} documentos -> {salida}")
     for d in docs:
         print(f"  - {d.nombre} [{d.jurisdiccion}] articulos={len(d.articulos)} chars={len(d.texto)}")
-    preguntas = generar_preguntas(docs, seed=12345)
-    print(f"preguntas verificables generadas: {len(preguntas)}")
+
+    entradas = cargar_banco(banco)
+    preguntas = generar_preguntas(docs, entradas, seed=12345)
+    print(f"banco: {len(entradas)} preguntas redactadas; "
+          f"{len(preguntas)} verificadas contra la fuente")
+    descartadas = len(entradas) - len(preguntas)
+    if descartadas:
+        print(f"ATENCIÓN: {descartadas} preguntas del banco no pasaron la validación")
     return 0
 
 
