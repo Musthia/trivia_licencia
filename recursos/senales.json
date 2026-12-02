@@ -1,0 +1,702 @@
+[
+  {
+    "id": 1,
+    "imagen": "señales\\image1.png",
+    "significado": "No, no es recto"
+  },
+  {
+    "id": 2,
+    "imagen": "señales\\image2.png",
+    "significado": "Sin entrada"
+  },
+  {
+    "id": 3,
+    "imagen": "señales\\image3.png",
+    "significado": "No hay coches"
+  },
+  {
+    "id": 4,
+    "imagen": "señales\\image4.png",
+    "significado": "No hay motocicleta"
+  },
+  {
+    "id": 5,
+    "imagen": "señales\\image5.png",
+    "significado": "No hay bicicleta"
+  },
+  {
+    "id": 6,
+    "imagen": "señales\\image6.png",
+    "significado": "No hay camiones"
+  },
+  {
+    "id": 7,
+    "imagen": "señales\\image7.png",
+    "significado": "No hay tráileres"
+  },
+  {
+    "id": 8,
+    "imagen": "señales\\image8.png",
+    "significado": "No se permiten peatones"
+  },
+  {
+    "id": 9,
+    "imagen": "señales\\image9.png",
+    "significado": "No se permiten vehículos tirados por animales"
+  },
+  {
+    "id": 10,
+    "imagen": "señales\\image10.png",
+    "significado": "No se admiten jinetes"
+  },
+  {
+    "id": 11,
+    "imagen": "señales\\image11.png",
+    "significado": "No se permiten carros de mano"
+  },
+  {
+    "id": 12,
+    "imagen": "señales\\image12.png",
+    "significado": "No hay tractores"
+  },
+  {
+    "id": 13,
+    "imagen": "señales\\image13.png",
+    "significado": "No se permite girar a la izquierda"
+  },
+  {
+    "id": 14,
+    "imagen": "señales\\image14.png",
+    "significado": "No se permite girar a la derecha"
+  },
+  {
+    "id": 15,
+    "imagen": "señales\\image15.png",
+    "significado": "No se permiten giros en U."
+  },
+  {
+    "id": 16,
+    "imagen": "señales\\image16.png",
+    "significado": "No se permite el paso"
+  },
+  {
+    "id": 17,
+    "imagen": "señales\\image17.png",
+    "significado": "No tocar la bocina"
+  },
+  {
+    "id": 18,
+    "imagen": "señales\\image18.png",
+    "significado": "No se permite aparcar"
+  },
+  {
+    "id": 19,
+    "imagen": "señales\\image19.png",
+    "significado": "No detenerse"
+  },
+  {
+    "id": 20,
+    "imagen": "señales\\image20.png",
+    "significado": "No hay cambio de carril"
+  },
+  {
+    "id": 21,
+    "imagen": "señales\\image21.png",
+    "significado": "Límite de peso"
+  },
+  {
+    "id": 22,
+    "imagen": "señales\\image22.png",
+    "significado": "Límite de peso por eje"
+  },
+  {
+    "id": 23,
+    "imagen": "señales\\image23.png",
+    "significado": "Límite de altura"
+  },
+  {
+    "id": 24,
+    "imagen": "señales\\image24.png",
+    "significado": "Límite de ancho"
+  },
+  {
+    "id": 25,
+    "imagen": "señales\\image25.png",
+    "significado": "Límite de longitud"
+  },
+  {
+    "id": 26,
+    "imagen": "señales\\image26.png",
+    "significado": "Límite de velocidad máxima (5  km/h)"
+  },
+  {
+    "id": 27,
+    "imagen": "señales\\image27.png",
+    "significado": "Límite de velocidad máxima (10  km/h)"
+  },
+  {
+    "id": 28,
+    "imagen": "señales\\image28.png",
+    "significado": "Límite de velocidad máxima (15  km/h)"
+  },
+  {
+    "id": 29,
+    "imagen": "señales\\image29.png",
+    "significado": "Límite de velocidad máxima (20  km/h)"
+  },
+  {
+    "id": 30,
+    "imagen": "señales\\image30.png",
+    "significado": "Límite de velocidad máxima (25  km/h)"
+  },
+  {
+    "id": 31,
+    "imagen": "señales\\image31.png",
+    "significado": "Límite de velocidad máxima (30  km/h)"
+  },
+  {
+    "id": 32,
+    "imagen": "señales\\image32.png",
+    "significado": "Límite de velocidad máxima (35  km/h)"
+  },
+  {
+    "id": 33,
+    "imagen": "señales\\image33.png",
+    "significado": "Límite de velocidad máxima (40  km/h)"
+  },
+  {
+    "id": 34,
+    "imagen": "señales\\image34.png",
+    "significado": "Límite de velocidad máxima (45  km/h)"
+  },
+  {
+    "id": 35,
+    "imagen": "señales\\image35.png",
+    "significado": "Límite de velocidad máxima (50  km/h)"
+  },
+  {
+    "id": 36,
+    "imagen": "señales\\image36.png",
+    "significado": "Límite de velocidad máxima (60  km/h)"
+  },
+  {
+    "id": 37,
+    "imagen": "señales\\image37.png",
+    "significado": "Límite de velocidad máxima (70  km/h)"
+  },
+  {
+    "id": 38,
+    "imagen": "señales\\image38.png",
+    "significado": "Límite de velocidad máxima (80  km/h)"
+  },
+  {
+    "id": 39,
+    "imagen": "señales\\image39.png",
+    "significado": "Límite de velocidad máxima (90  km/h)"
+  },
+  {
+    "id": 40,
+    "imagen": "señales\\image40.png",
+    "significado": "Límite de velocidad máxima (100  km/h)"
+  },
+  {
+    "id": 41,
+    "imagen": "señales\\image41.png",
+    "significado": "Límite de velocidad máxima (110  km/h)"
+  },
+  {
+    "id": 42,
+    "imagen": "señales\\image42.png",
+    "significado": "Límite de velocidad máxima (120  km/h)"
+  },
+  {
+    "id": 43,
+    "imagen": "señales\\image43.png",
+    "significado": "Límite de velocidad máxima (130  km/h)"
+  },
+  {
+    "id": 44,
+    "imagen": "señales\\image44.png",
+    "significado": "Límite de velocidad mínima (5  km/h)"
+  },
+  {
+    "id": 45,
+    "imagen": "señales\\image45.png",
+    "significado": "Límite de velocidad mínima (10  km/h)"
+  },
+  {
+    "id": 46,
+    "imagen": "señales\\image46.png",
+    "significado": "Límite de velocidad mínima (15  km/h)"
+  },
+  {
+    "id": 47,
+    "imagen": "señales\\image47.png",
+    "significado": "Límite de velocidad mínima (20  km/h)"
+  },
+  {
+    "id": 48,
+    "imagen": "señales\\image48.png",
+    "significado": "Límite de velocidad mínima (25  km/h)"
+  },
+  {
+    "id": 49,
+    "imagen": "señales\\image49.png",
+    "significado": "Límite de velocidad mínima (30  km/h)"
+  },
+  {
+    "id": 50,
+    "imagen": "señales\\image50.png",
+    "significado": "Límite de velocidad mínima (35  km/h)"
+  },
+  {
+    "id": 51,
+    "imagen": "señales\\image51.png",
+    "significado": "Límite de velocidad mínima (40  km/h)"
+  },
+  {
+    "id": 52,
+    "imagen": "señales\\image52.png",
+    "significado": "Límite de velocidad mínima (45  km/h)"
+  },
+  {
+    "id": 53,
+    "imagen": "señales\\image53.png",
+    "significado": "Límite de velocidad mínima (50  km/h)"
+  },
+  {
+    "id": 54,
+    "imagen": "señales\\image54.png",
+    "significado": "Límite de velocidad mínima (55  km/h)"
+  },
+  {
+    "id": 55,
+    "imagen": "señales\\image55.png",
+    "significado": "Límite de velocidad mínima (60  km/h)"
+  },
+  {
+    "id": 56,
+    "imagen": "señales\\image56.png",
+    "significado": "Aparcamiento reservado"
+  },
+  {
+    "id": 57,
+    "imagen": "señales\\image57.png",
+    "significado": "Carril bus"
+  },
+  {
+    "id": 58,
+    "imagen": "señales\\image58.png",
+    "significado": "Carril para motocicletas"
+  },
+  {
+    "id": 59,
+    "imagen": "señales\\image59.png",
+    "significado": "Carril bici"
+  },
+  {
+    "id": 60,
+    "imagen": "señales\\image60.png",
+    "significado": "Camino de herradura"
+  },
+  {
+    "id": 61,
+    "imagen": "señales\\image61.png",
+    "significado": "Solo para peatones"
+  },
+  {
+    "id": 62,
+    "imagen": "señales\\image62.png",
+    "significado": "Se permiten cadenas para la nieve"
+  },
+  {
+    "id": 63,
+    "imagen": "señales\\image63.png",
+    "significado": "Gire a la derecha (obligatorio)"
+  },
+  {
+    "id": 64,
+    "imagen": "señales\\image64.png",
+    "significado": "Gire a la izquierda (obligatorio)"
+  },
+  {
+    "id": 65,
+    "imagen": "señales\\image65.png",
+    "significado": "Una forma de hacerlo bien"
+  },
+  {
+    "id": 66,
+    "imagen": "señales\\image66.png",
+    "significado": "Un camino hacia la izquierda"
+  },
+  {
+    "id": 67,
+    "imagen": "señales\\image67.png",
+    "significado": "Una forma de ir directo"
+  },
+  {
+    "id": 68,
+    "imagen": "señales\\image68.png",
+    "significado": "Pasar a la derecha"
+  },
+  {
+    "id": 69,
+    "imagen": "señales\\image69.png",
+    "significado": "Pasar a la izquierda"
+  },
+  {
+    "id": 70,
+    "imagen": "señales\\image70.png",
+    "significado": "Los camiones deben mantenerse a la derecha."
+  },
+  {
+    "id": 71,
+    "imagen": "señales\\image71.png",
+    "significado": "Los peatones deben mantenerse a la izquierda."
+  },
+  {
+    "id": 72,
+    "imagen": "señales\\image72.png",
+    "significado": "Detener - control"
+  },
+  {
+    "id": 73,
+    "imagen": "señales\\image73.png",
+    "significado": "Tráfico bidireccional"
+  },
+  {
+    "id": 74,
+    "imagen": "señales\\image74.png",
+    "significado": "Detener"
+  },
+  {
+    "id": 75,
+    "imagen": "señales\\image75.png",
+    "significado": "Ceder el control"
+  },
+  {
+    "id": 76,
+    "imagen": "señales\\image76.png",
+    "significado": "Ceda el paso al tráfico que viene de frente."
+  },
+  {
+    "id": 77,
+    "imagen": "señales\\image77.png",
+    "significado": "Fin de la prohibición de pasar"
+  },
+  {
+    "id": 78,
+    "imagen": "señales\\image78.png",
+    "significado": "Fin del límite máximo de velocidad (60  km/h)"
+  },
+  {
+    "id": 79,
+    "imagen": "señales\\image79.png",
+    "significado": "Señales de advertencia"
+  },
+  {
+    "id": 80,
+    "imagen": "señales\\image80.png",
+    "significado": "Paso a nivel más adelante"
+  },
+  {
+    "id": 81,
+    "imagen": "señales\\image81.png",
+    "significado": "Paso de peatones"
+  },
+  {
+    "id": 82,
+    "imagen": "señales\\image82.png",
+    "significado": "Atención"
+  },
+  {
+    "id": 83,
+    "imagen": "señales\\image83.png",
+    "significado": "Curva a la derecha"
+  },
+  {
+    "id": 84,
+    "imagen": "señales\\image84.png",
+    "significado": "Curva a la izquierda"
+  },
+  {
+    "id": 85,
+    "imagen": "señales\\image85.png",
+    "significado": "Giro brusco a la derecha"
+  },
+  {
+    "id": 86,
+    "imagen": "señales\\image86.png",
+    "significado": "Giro brusco a la izquierda"
+  },
+  {
+    "id": 87,
+    "imagen": "señales\\image87.png",
+    "significado": "Doble curva, la primera a la izquierda."
+  },
+  {
+    "id": 88,
+    "imagen": "señales\\image88.png",
+    "significado": "Doble curva, la primera a la derecha."
+  },
+  {
+    "id": 89,
+    "imagen": "señales\\image89.png",
+    "significado": "Doble giro brusco, primero a la izquierda."
+  },
+  {
+    "id": 90,
+    "imagen": "señales\\image90.png",
+    "significado": "Doble giro brusco, primero a la derecha."
+  },
+  {
+    "id": 91,
+    "imagen": "señales\\image91.png",
+    "significado": "Carretera sinuosa, la primera a la izquierda."
+  },
+  {
+    "id": 92,
+    "imagen": "señales\\image92.png",
+    "significado": "Carretera sinuosa, primera a la derecha"
+  },
+  {
+    "id": 93,
+    "imagen": "señales\\image93.png",
+    "significado": "Descenso pronunciado"
+  },
+  {
+    "id": 94,
+    "imagen": "señales\\image94.png",
+    "significado": "Ascenso pronunciado"
+  },
+  {
+    "id": 95,
+    "imagen": "señales\\image95.png",
+    "significado": "La carretera se estrecha"
+  },
+  {
+    "id": 96,
+    "imagen": "señales\\image96.png",
+    "significado": "La carretera se estrecha por el lado derecho."
+  },
+  {
+    "id": 97,
+    "imagen": "señales\\image97.png",
+    "significado": "La carretera se estrecha hacia la izquierda."
+  },
+  {
+    "id": 98,
+    "imagen": "señales\\image98.png",
+    "significado": "Dip"
+  },
+  {
+    "id": 99,
+    "imagen": "señales\\image99.png",
+    "significado": "Bump"
+  },
+  {
+    "id": 100,
+    "imagen": "señales\\image100.png",
+    "significado": "Camino resbaladizo"
+  },
+  {
+    "id": 101,
+    "imagen": "señales\\image101.png",
+    "significado": "Piedras sueltas"
+  },
+  {
+    "id": 102,
+    "imagen": "señales\\image102.png",
+    "significado": "Rocas que caen"
+  },
+  {
+    "id": 103,
+    "imagen": "señales\\image103.png",
+    "significado": "Túnel"
+  },
+  {
+    "id": 104,
+    "imagen": "señales\\image104.png",
+    "significado": "Puente estrecho"
+  },
+  {
+    "id": 105,
+    "imagen": "señales\\image105.png",
+    "significado": "Puente levadizo"
+  },
+  {
+    "id": 106,
+    "imagen": "señales\\image106.png",
+    "significado": "Límite de altura por delante"
+  },
+  {
+    "id": 107,
+    "imagen": "señales\\image107.png",
+    "significado": "Límite de ancho por delante"
+  },
+  {
+    "id": 108,
+    "imagen": "señales\\image108.png",
+    "significado": "Inicio de la autovía"
+  },
+  {
+    "id": 109,
+    "imagen": "señales\\image109.png",
+    "significado": "Fin de la autovía"
+  },
+  {
+    "id": 110,
+    "imagen": "señales\\image110.png",
+    "significado": "Rotonda más adelante"
+  },
+  {
+    "id": 111,
+    "imagen": "señales\\image111.png",
+    "significado": "Fusionando tráfico"
+  },
+  {
+    "id": 112,
+    "imagen": "señales\\image112.png",
+    "significado": "Tráfico bidireccional adelante"
+  },
+  {
+    "id": 113,
+    "imagen": "señales\\image113.png",
+    "significado": "Encrucijada"
+  },
+  {
+    "id": 114,
+    "imagen": "señales\\image114.png",
+    "significado": "Camino lateral a la derecha"
+  },
+  {
+    "id": 115,
+    "imagen": "señales\\image115.png",
+    "significado": "Unión en Y"
+  },
+  {
+    "id": 116,
+    "imagen": "señales\\image116.png",
+    "significado": "Cruce en T"
+  },
+  {
+    "id": 117,
+    "imagen": "señales\\image117.png",
+    "significado": "Escuela"
+  },
+  {
+    "id": 118,
+    "imagen": "señales\\image118.png",
+    "significado": "Niños"
+  },
+  {
+    "id": 119,
+    "imagen": "señales\\image119.png",
+    "significado": "Ciclistas"
+  },
+  {
+    "id": 120,
+    "imagen": "señales\\image120.png",
+    "significado": "Jinetes"
+  },
+  {
+    "id": 121,
+    "imagen": "señales\\image121.png",
+    "significado": "Ganado"
+  },
+  {
+    "id": 122,
+    "imagen": "señales\\image122.png",
+    "significado": "Ciervo"
+  },
+  {
+    "id": 123,
+    "imagen": "señales\\image123.png",
+    "significado": "Aviones de vuelo bajo"
+  },
+  {
+    "id": 124,
+    "imagen": "señales\\image124.png",
+    "significado": "Trams"
+  },
+  {
+    "id": 125,
+    "imagen": "señales\\image125.png",
+    "significado": "Tractores"
+  },
+  {
+    "id": 126,
+    "imagen": "señales\\image126.png",
+    "significado": "Estación de ambulancias"
+  },
+  {
+    "id": 127,
+    "imagen": "señales\\image127.png",
+    "significado": "Viento"
+  },
+  {
+    "id": 128,
+    "imagen": "señales\\image128.png",
+    "significado": "Semáforos"
+  },
+  {
+    "id": 129,
+    "imagen": "señales\\image129.png",
+    "significado": "Señal de stop más adelante"
+  },
+  {
+    "id": 130,
+    "imagen": "señales\\image130.png",
+    "significado": "Ceda el paso"
+  },
+  {
+    "id": 131,
+    "imagen": "señales\\image131.png",
+    "significado": "Señales informativas"
+  },
+  {
+    "id": 132,
+    "imagen": "señales\\image132.png",
+    "significado": "Autopista"
+  },
+  {
+    "id": 133,
+    "imagen": "señales\\image133.png",
+    "significado": "Fin de la autopista"
+  },
+  {
+    "id": 134,
+    "imagen": "señales\\image134.png",
+    "significado": "Aparcamiento"
+  },
+  {
+    "id": 135,
+    "imagen": "señales\\image135.png",
+    "significado": "Gire a la derecha permitido"
+  },
+  {
+    "id": 136,
+    "imagen": "señales\\image136.png",
+    "significado": "Se permite girar a la izquierda"
+  },
+  {
+    "id": 137,
+    "imagen": "señales\\image137.png",
+    "significado": "Gira a la derecha"
+  },
+  {
+    "id": 138,
+    "imagen": "señales\\image138.png",
+    "significado": "Gira a la izquierda"
+  },
+  {
+    "id": 139,
+    "imagen": "señales\\image139.png",
+    "significado": "Gire a la izquierda y siga recto."
+  },
+  {
+    "id": 140,
+    "imagen": "señales\\image140.png",
+    "significado": "Gire a la derecha y siga recto."
+  }
+]
