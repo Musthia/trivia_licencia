@@ -9,15 +9,18 @@ DE TRÁNSITO, siguiendo la arquitectura desacoplada de las guías del proyecto
 
   * Todas las preguntas se generan a partir de datos REALES extraídos de
     los documentos PDF / Word de la carpeta ``recursos`` (Ley 24.449,
-    Ley 27.714, Ley Prov. 5.037, Ord. 3.202, Ord. 7.383, Anexo L...).
+    Ley 27.714, Ley Prov. 5.037, Ord. 3.202, Ord. 7.376, Ord. 7.383,
+    Anexo L...).
   * NO hay respuestas inventadas: la corrección se re-verifica al responder
     contra el texto original (``validar_respuesta_contra_fuente``).
   * Cada respuesta muestra el FUNDAMENTO: norma, artículo y cita textual.
   * Filtro por jurisdicción (Nacional / Provincial / Municipal) y por norma.
   * Botón **Recargar normativas**: re-lee ``recursos`` en caliente.
   * Generación dinámica en cada ronda (mezcla de opciones y orden).
+  * Las preguntas del Anexo L muestran la imagen de la señal en la ventana
+    principal, tomada de los PDF de ``recursos/señales_pdf``.
   * Botón **Trivia de señales**: abre el módulo visual ``trivia_moto.py``
-    con las 140 imágenes y definiciones de ``recursos/senales.json``.
+    con las 139 señales y definiciones extraídas de esos PDF.
 
 Ejecutar:  python trivia_normativas_gui.py
 """
@@ -53,8 +56,8 @@ class TriviaNormativasApp:
     def __init__(self, root: tk.Tk):
         self.root = root
         self.root.title("Trivia de Normativas de Tránsito — preguntas verificadas contra la fuente")
-        self.root.geometry("860x640")
-        self.root.minsize(720, 560)
+        self.root.geometry("940x760")
+        self.root.minsize(820, 680)
         self.root.configure(bg=COLOR_FONDO)
 
         # ---- estado ----
@@ -70,6 +73,14 @@ class TriviaNormativasApp:
 
         self.filtro_jurisdiccion = tk.StringVar(value="Todas")
         self.filtro_norma = tk.StringVar(value="Todas las normativas")
+
+        # banco visual de señales (PDF oficiales + definiciones extraídas)
+        self.senales_imagenes: list = []
+        self._foto_pregunta: tk.PhotoImage | None = None
+        try:
+            self.senales_imagenes = trivia_moto.cargar_senales()
+        except Exception:  # noqa: BLE001
+            self.senales_imagenes = []
 
         # ventana independiente del módulo visual de señales
         self.ventana_senales: tk.Toplevel | None = None
@@ -144,15 +155,34 @@ class TriviaNormativasApp:
         frame_main = tk.Frame(self.root, bg=COLOR_FONDO, padx=24, pady=10)
         frame_main.pack(fill="both", expand=True)
 
+        frame_top = tk.Frame(frame_main, bg=COLOR_FONDO)
+        frame_top.pack(fill="x")
+
+        self.marco_imagen = tk.Frame(
+            frame_top, bg="white", width=140, height=140,
+            highlightbackground="#cbd5e1", highlightthickness=1,
+        )
+        self.marco_imagen.pack(side="left", padx=(0, 14), pady=(0, 8))
+        self.marco_imagen.pack_propagate(False)
+
+        self.lbl_imagen_pregunta = tk.Label(
+            self.marco_imagen, text="Sin imagen", font=("Segoe UI", 9),
+            fg="#94a3b8", bg="white", wraplength=130, justify="center",
+        )
+        self.lbl_imagen_pregunta.pack(expand=True)
+
+        frame_texto = tk.Frame(frame_top, bg=COLOR_FONDO)
+        frame_texto.pack(side="left", fill="x", expand=True)
+
         self.lbl_tipo = tk.Label(
-            frame_main, text="", font=("Segoe UI", 9, "bold"),
+            frame_texto, text="", font=("Segoe UI", 9, "bold"),
             fg=COLOR_HEADER, bg=COLOR_FONDO, anchor="w",
         )
         self.lbl_tipo.pack(anchor="w")
 
         self.lbl_pregunta = tk.Label(
-            frame_main, text="", font=("Segoe UI", 12, "bold"), fg=COLOR_TEXTO,
-            bg=COLOR_FONDO, wraplength=800, justify="left", anchor="w",
+            frame_texto, text="", font=("Segoe UI", 12, "bold"), fg=COLOR_TEXTO,
+            bg=COLOR_FONDO, wraplength=640, justify="left", anchor="w",
         )
         self.lbl_pregunta.pack(anchor="w", pady=(4, 12))
 
@@ -314,6 +344,7 @@ class TriviaNormativasApp:
                 text="No hay preguntas verificables con los filtros actuales.\n"
                      "Cambia de norma/jurisdicción o pulsa 'Recargar normativas'.")
             self.lbl_origen.config(text="")
+            self._limpiar_imagen_pregunta()
             for b in self.botones_opciones:
                 b.config(text="", state="disabled", bg="white")
             self.btn_siguiente.config(state="disabled")
@@ -322,11 +353,24 @@ class TriviaNormativasApp:
 
         self.pregunta_actual = self.mazo.pop()
         p = self.pregunta_actual
-        self.lbl_tipo.config(text=f"Tema: {p.categoria}")
         self.lbl_pregunta.config(text=p.enunciado)
         art = f" · {p.articulo}" if p.articulo else ""
         jur = f" · {p.jurisdiccion}" if p.jurisdiccion else ""
         self.lbl_origen.config(text=f"Fuente: {p.documento}{art}{jur}")
+
+        senal = self._mostrar_imagen_pregunta(p)
+        if senal is not None:
+            etiqueta = senal.codigo or f"#{senal.id}"
+            self.lbl_tipo.config(
+                text=f"Tema: {p.categoria} · imagen: señal {etiqueta}"
+            )
+            self.lbl_origen.config(
+                text=self.lbl_origen.cget("text")
+                + " · Imagen: recursos/señales_pdf"
+            )
+        else:
+            self.lbl_tipo.config(text=f"Tema: {p.categoria}")
+
         self._set_feedback("")
         self.btn_siguiente.config(state="disabled")
 
@@ -396,6 +440,50 @@ class TriviaNormativasApp:
 
     def _actualizar_puntaje(self):
         self.lbl_puntaje.config(text=f"Puntaje: {self.puntaje} / {self.respondidas}")
+
+    # ------------------------------------------------------------------
+    # Imagen de la pregunta (señales del Anexo L)
+    # ------------------------------------------------------------------
+    def _limpiar_imagen_pregunta(self):
+        self._foto_pregunta = None
+        self.lbl_imagen_pregunta.config(
+            image="", text="Sin imagen", fg="#94a3b8"
+        )
+
+    def _mostrar_imagen_pregunta(self, pregunta):
+        """Muestra la señal PDF asociada a una pregunta del Anexo L."""
+
+        if not self.senales_imagenes:
+            self._limpiar_imagen_pregunta()
+            return None
+
+        if getattr(pregunta, "categoria", "") != "Señales viales":
+            self._limpiar_imagen_pregunta()
+            return None
+
+        texto = (
+            f"{getattr(pregunta, 'enunciado', '')}\n"
+            f"{getattr(pregunta, 'cita', '')}"
+        )
+        senal = trivia_moto.buscar_senal_por_texto(
+            texto, self.senales_imagenes
+        )
+        if senal is None:
+            self._limpiar_imagen_pregunta()
+            return None
+
+        try:
+            foto = trivia_moto.imagen_tk(
+                senal, max_size=130, distorsionar=True
+            )
+            self._foto_pregunta = foto
+            self.lbl_imagen_pregunta.config(
+                image=foto, text="", fg=COLOR_TEXTO
+            )
+            return senal
+        except Exception:  # noqa: BLE001
+            self._limpiar_imagen_pregunta()
+            return None
 
     # ------------------------------------------------------------------
     def terminar_trivia(self):

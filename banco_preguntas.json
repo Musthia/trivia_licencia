@@ -1,6 +1,6 @@
 {
  "descripcion": "Banco de preguntas de interpretación normativa generado a partir de los documentos reales de la carpeta recursos. Cada pregunta incluye una cita textual y claves que permiten re-derivar la respuesta.",
- "total": 464,
+ "total": 476,
  "preguntas": [
   {
    "id": "nacional-vel-calles",
@@ -6229,28 +6229,6 @@
    ]
   },
   {
-   "id": "ordenanza-n-3-202-cual-es-el-plazo-de-prescripcion-para-la-accion-por-falta-leve-en-corr-247",
-   "categoria": "Faltas y sanciones",
-   "jurisdiccion": "Municipal",
-   "norma": "Ordenanza N° 3.202 — Código de Tránsito (Municipalidad de Corrientes)",
-   "articulo": "Art. 201",
-   "enunciado": "¿Cuál es el plazo de prescripción para la acción por falta leve en Corrientes?",
-   "opciones": [
-    "Un año",
-    "Dos años",
-    "Seis meses",
-    "Tres años"
-   ],
-   "correcta": 0,
-   "cita": "a) Al año para la acción por falta leve.",
-   "claves": [
-    "al ano para la accion por falta leve",
-    "a los dos anos para la accion por falta leve",
-    "seis meses",
-    "tres anos"
-   ]
-  },
-  {
    "id": "ordenanza-n-3-202-en-la-rotonda-de-la-virgen-de-itati-quien-tiene-prioridad-248",
    "categoria": "Prioridades de paso",
    "jurisdiccion": "Municipal",
@@ -10209,6 +10187,292 @@
    "cita": "I.22 DIRECCIONES PERMITIDAS.\na) CONFORMACION FISICA: Flechas blancas en círculo azul.\nb) SIGNIFICADO: Se puede seguir a la izquierda o derecha, o en cualquiera de los sentidos de las flechas indicados en la señal.\nc) UBICACION: En la encrucijada o antes de ella, que sea visible desde una distancia suficiente para tomar las prevenciones, y en los cruces formando parte de las señales de nomenclatura en un poste o sobre la pared.\n24. INFORMACION TURISTICA Y DE SERVICIOS.",
    "id": "senal-como-se-identifica-fisicamente-la-senal-i-22-direcciones-permitidas-163",
    "jurisdiccion": "Municipal"
+  },
+  {
+   "id": "ordenanza-n-7-376-cual-es-el-plazo-de-prescripcion-de-la-accion-y-de-la-sancion-por-falt-271",
+   "categoria": "Faltas y sanciones",
+   "jurisdiccion": "Municipal",
+   "norma": "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)",
+   "articulo": "Art. 88",
+   "enunciado": "¿Cuál es el plazo de prescripción de la acción y de la sanción por faltas en la ciudad de Corrientes?",
+   "opciones": [
+    "Tres años",
+    "Un año",
+    "Dos años",
+    "Cinco años"
+   ],
+   "correcta": 0,
+   "cita": "En todos los casos el plazo de prescripción es de tres\n(03) años.",
+   "claves": [
+    "tres (03) anos",
+    "un ano",
+    "dos anos",
+    "cinco anos"
+   ]
+  },
+  {
+   "id": "ordenanza-n-7-376-si-el-supuesto-infractor-opta-por-el-pago-voluntario-antes-de-la-audie-272",
+   "categoria": "Faltas y sanciones",
+   "jurisdiccion": "Municipal",
+   "norma": "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)",
+   "articulo": "Art. 84",
+   "enunciado": "Si el supuesto infractor opta por el pago voluntario antes de la audiencia de comparecencia, ¿qué reducción puede obtener?",
+   "opciones": [
+    "Hasta el 50% del valor de la multa",
+    "Hasta el 25% del valor de la multa",
+    "Hasta el 75% del valor de la multa",
+    "No tiene derecho a reducción"
+   ],
+   "correcta": 0,
+   "cita": "Si el supuesto infractor opta por el pago voluntario antes de la audiencia de comparecencia,\ntendrá derecho a la reducción hasta el cincuenta por ciento (50%) del valor de la multa. Si",
+   "claves": [
+    "cincuenta por ciento (50%)",
+    "veinticinco por ciento (25%)",
+    "setenta y cinco por ciento (75%)",
+    "no tiene derecho a reduccion"
+   ]
+  },
+  {
+   "id": "ordenanza-n-7-376-en-que-caso-el-pago-voluntario-no-tiene-derecho-a-descuento-segun-el-c-273",
+   "categoria": "Faltas y sanciones",
+   "jurisdiccion": "Municipal",
+   "norma": "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)",
+   "articulo": "Art. 84",
+   "enunciado": "¿En qué caso el pago voluntario no tiene derecho a descuento según el Código de Procedimiento?",
+   "opciones": [
+    "En faltas de urbanismo y edificación",
+    "En faltas de tránsito",
+    "En faltas leves",
+    "En faltas de comercio"
+   ],
+   "correcta": 0,
+   "cita": "En el supuesto de faltas de urbanismo y edificación no tendrá derecho al descuento, en el\ncaso de optar por el pago voluntario.",
+   "claves": [
+    "faltas de urbanismo y edificacion",
+    "faltas de transito",
+    "faltas leves",
+    "faltas de comercio"
+   ]
+  },
+  {
+   "id": "ordenanza-n-7-376-en-que-plazo-debe-cometerse-la-misma-falta-para-que-exista-reiteracion-274",
+   "categoria": "Faltas y sanciones",
+   "jurisdiccion": "Municipal",
+   "norma": "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)",
+   "articulo": "Art. 87",
+   "enunciado": "¿En qué plazo debe cometerse la misma falta para que exista reiteración según el Código de Procedimiento?",
+   "opciones": [
+    "Dentro de un año desde que la sanción queda firme",
+    "Dentro de dos años",
+    "Dentro de seis meses",
+    "Dentro de tres años"
+   ],
+   "correcta": 0,
+   "cita": "Si el infractor comete la misma falta dentro del término\nde un (01) año, contado desde que la sanción queda firme en sede administrativa o judicial,\nhabrá reiteración.",
+   "claves": [
+    "un (01) ano",
+    "dos anos",
+    "seis meses",
+    "tres anos"
+   ]
+  },
+  {
+   "id": "ordenanza-n-7-376-es-procedente-la-aplicacion-de-la-pena-de-arresto-en-el-ambito-municip-275",
+   "categoria": "Faltas y sanciones",
+   "jurisdiccion": "Municipal",
+   "norma": "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)",
+   "articulo": "Art. 48",
+   "enunciado": "¿Es procedente la aplicación de la pena de arresto en el ámbito municipal?",
+   "opciones": [
+    "No, es improcedente y los actos que la dispongan son nulos",
+    "Sí, hasta treinta días",
+    "Sí, solo para faltas graves",
+    "Sí, con autorización del juez"
+   ],
+   "correcta": 0,
+   "cita": "Es improcedente en el ámbito municipal la aplicación de la\npena de arresto o cualquier otra que implique afectación de la libertad ambulatoria. Tal clase",
+   "claves": [
+    "improcedente en el ambito municipal la aplicacion de la pena de arresto",
+    "hasta treinta dias",
+    "solo para faltas graves",
+    "con autorizacion del juez"
+   ]
+  },
+  {
+   "id": "ordenanza-n-7-376-si-una-falta-es-cometida-por-una-persona-menor-de-edad-quien-responde--276",
+   "categoria": "Faltas y sanciones",
+   "jurisdiccion": "Municipal",
+   "norma": "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)",
+   "articulo": "Art. 46",
+   "enunciado": "Si una falta es cometida por una persona menor de edad, ¿quién responde según el Código de Procedimiento?",
+   "opciones": [
+    "Su progenitor, tutor, adoptante o guardador, como responsable principal o solidario",
+    "Solo el menor de edad",
+    "Nadie, porque los menores son inimputables",
+    "El Estado municipal"
+   ],
+   "correcta": 0,
+   "cita": "En todos los casos, si la falta es cometida por una persona menor de edad, responde su\nprogenitor titular de responsabilidad parental, tutor, adoptante o guardador, según\ncorresponda como responsable principal o solidario.",
+   "claves": [
+    "progenitor titular de responsabilidad parental, tutor, adoptante o guardador",
+    "solo el menor de edad",
+    "nadie, porque los menores son inimputables",
+    "el estado municipal"
+   ]
+  },
+  {
+   "id": "ordenanza-n-7-376-si-no-se-identifica-al-autor-de-una-falta-de-transito-quien-responde-s-277",
+   "categoria": "Faltas y sanciones",
+   "jurisdiccion": "Municipal",
+   "norma": "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)",
+   "articulo": "Art. 38",
+   "enunciado": "Si no se identifica al autor de una falta de tránsito, ¿quién responde según el Código de Procedimiento?",
+   "opciones": [
+    "El titular registral del vehículo, salvo que acredite enajenación o cesión",
+    "El acompañante del conductor",
+    "El taller mecánico que reparó el vehículo",
+    "Nadie, la falta queda impune"
+   ],
+   "correcta": 0,
+   "cita": "Si el autor de la\nfalta de tránsito no es identificado, responde el titular registral del vehículo excepto que\nacredite haberlo enajenado mediante la presentación de la denuncia de venta efectuada ante el\nRegistro Nacional de la Propiedad Automotor, o haber cedido su tenencia o custodia, en cuyo\ncaso deberá identificar al responsable o a quien se atribuya la falta.",
+   "claves": [
+    "titular registral del vehiculo",
+    "acompanante del conductor",
+    "taller mecanico que reparo el vehiculo",
+    "nadie, la falta queda impune"
+   ]
+  },
+  {
+   "id": "ordenanza-n-7-376-notificado-el-inicio-del-procedimiento-sancionatorio-que-plazo-tiene-e-278",
+   "categoria": "Procedimiento",
+   "jurisdiccion": "Municipal",
+   "norma": "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)",
+   "articulo": "Art. 126",
+   "enunciado": "Notificado el inicio del procedimiento sancionatorio, ¿qué plazo tiene el supuesto infractor para comparecer y ejercer su defensa por escrito?",
+   "opciones": [
+    "Tres días",
+    "Cinco días",
+    "Diez días",
+    "Quince días"
+   ],
+   "correcta": 0,
+   "cita": "a) Si desea realizar su defensa por escrito, la obligación de comparecer en el plazo de tres\n(03) días para ejercer su derecho de defensa",
+   "claves": [
+    "tres (03) dias",
+    "cinco dias",
+    "diez dias",
+    "quince dias"
+   ]
+  },
+  {
+   "id": "ordenanza-n-7-376-cual-es-el-plazo-para-interponer-el-recurso-de-revocatoria-contra-un-a-279",
+   "categoria": "Procedimiento",
+   "jurisdiccion": "Municipal",
+   "norma": "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)",
+   "articulo": "Art. 290",
+   "enunciado": "¿Cuál es el plazo para interponer el recurso de revocatoria contra un acto sancionatorio municipal?",
+   "opciones": [
+    "Tres días",
+    "Cinco días",
+    "Diez días",
+    "Quince días"
+   ],
+   "correcta": 0,
+   "cita": "ARTÍCULO 290: PLAZO. El recurso de revocatoria deberá ser interpuesto dentro del plazo\nde tres (03) días",
+   "claves": [
+    "tres (03) dias",
+    "cinco dias",
+    "diez dias",
+    "quince dias"
+   ]
+  },
+  {
+   "id": "ordenanza-n-7-376-cuales-son-los-unicos-recursos-disponibles-en-el-procedimiento-sancion-280",
+   "categoria": "Procedimiento",
+   "jurisdiccion": "Municipal",
+   "norma": "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)",
+   "articulo": "Art. 276",
+   "enunciado": "¿Cuáles son los únicos recursos disponibles en el procedimiento sancionatorio municipal?",
+   "opciones": [
+    "Aclaratoria, revocatoria y revisión",
+    "Apelación, nulidad y revisión",
+    "Revocatoria y apelación",
+    "Solo revocatoria"
+   ],
+   "correcta": 0,
+   "cita": "ARTÍCULO 276: El interesado dispone en el procedimiento sancionatorio sólo de los\nsiguientes recursos:\na) Aclaratoria;\n\nb) Revocatoria;\nc) Revisión.",
+   "claves": [
+    "aclaratoria; b) revocatoria; c) revision",
+    "apelacion, nulidad y revision",
+    "revocatoria y apelacion",
+    "solo revocatoria"
+   ]
+  },
+  {
+   "id": "ordenanza-n-7-376-cuanto-puede-durar-como-maximo-una-medida-precautoria-dispuesta-en-un--281",
+   "categoria": "Procedimiento",
+   "jurisdiccion": "Municipal",
+   "norma": "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)",
+   "articulo": "Art. 251",
+   "enunciado": "¿Cuánto puede durar como máximo una medida precautoria dispuesta en un procedimiento de faltas?",
+   "opciones": [
+    "Seis meses",
+    "Tres meses",
+    "Un año",
+    "Indefinidamente"
+   ],
+   "correcta": 0,
+   "cita": "En ningún caso, la medida precautoria de la especie\nde que se trate, podrá superar la vigencia de seis (06) meses contados desde su vigencia,",
+   "claves": [
+    "seis (06) meses",
+    "tres meses",
+    "un ano",
+    "indefinidamente"
+   ]
+  },
+  {
+   "id": "ordenanza-n-7-376-cual-es-una-causa-de-extincion-de-la-accion-y-de-la-sancion-segun-el-c-282",
+   "categoria": "Faltas y sanciones",
+   "jurisdiccion": "Municipal",
+   "norma": "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)",
+   "articulo": "Art. 83",
+   "enunciado": "¿Cuál es una causa de extinción de la acción y de la sanción según el Código de Procedimiento?",
+   "opciones": [
+    "El pago voluntario de la sanción de multa",
+    "La reiteración de la falta",
+    "La interposición de un recurso",
+    "La reincidencia"
+   ],
+   "correcta": 0,
+   "cita": "c. por el pago voluntario de la sanción de multa;",
+   "claves": [
+    "pago voluntario de la sancion de multa",
+    "reiteracion de la falta",
+    "interposicion de un recurso",
+    "reincidencia"
+   ]
+  },
+  {
+   "id": "ordenanza-n-7-376-por-cuanto-tiempo-quedan-registrados-los-antecedentes-de-la-comision-d-283",
+   "categoria": "Procedimiento",
+   "jurisdiccion": "Municipal",
+   "norma": "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)",
+   "articulo": "Art. 299",
+   "enunciado": "¿Por cuánto tiempo quedan registrados los antecedentes de la comisión de faltas?",
+   "opciones": [
+    "Cinco años",
+    "Tres años",
+    "Un año",
+    "Diez años"
+   ],
+   "correcta": 0,
+   "cita": "Quedan registrados los antecedentes de la\ncomisión de faltas por el plazo de cinco (05) años, vencido el cual se cancela\nautomáticamente.",
+   "claves": [
+    "cinco (05) anos",
+    "tres anos",
+    "un ano",
+    "diez anos"
+   ]
   }
  ]
 }

@@ -41,6 +41,9 @@ NOMBRES_LEGIBLES = {
     "Argentina_cero Alcohol": "Ley N° 27.714 — Argentina Cero Alcohol (modifica la Ley 24.449)",
     "Ley5037": "Ley Provincial N° 5.037 (Corrientes)",
     "ord_3202-codigo-transito": "Ordenanza N° 3.202 — Código de Tránsito (Municipalidad de Corrientes)",
+    "ordenanza_3588_codigo_procedimientos_faltas": "Ordenanza N° 3.588 — Código de Procedimientos de Faltas (Municipalidad de Corrientes — derogada por Ord. 7.377)",
+    "ordenanza_7376_codigo_de_procedimiento_prevenci_n_y_sanci_n_de_faltas": "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)",
+    "ordenanza_7377_complementaria_codigo_convivencia_procedimiento": "Ordenanza N° 7.377 — Ordenanza Complementaria al Código de Convivencia y al Código de Procedimiento (Municipalidad de Corrientes)",
     "ordenanza_7383_c_digo_de_convivencia": "Ordenanza N° 7.383 — Código de Convivencia (Municipalidad de Corrientes)",
     "Anexo al artículo 22": "Anexo al Artículo 22 — Sistema de Señalización Vial Uniforme (Anexo L)",
 }
@@ -50,13 +53,19 @@ JURISDICCIONES = {
     "Argentina_cero Alcohol": "Nacional",
     "Ley5037": "Provincial",
     "ord_3202-codigo-transito": "Municipal",
+    "ordenanza_3588_codigo_procedimientos_faltas": "Municipal",
+    "ordenanza_7376_codigo_de_procedimiento_prevenci_n_y_sanci_n_de_faltas": "Municipal",
+    "ordenanza_7377_complementaria_codigo_convivencia_procedimiento": "Municipal",
     "ordenanza_7383_c_digo_de_convivencia": "Municipal",
     "Anexo al artículo 22": "Municipal",
 }
 
+# PDFs que son fuentes de publicación (boletines) y no normas autónomas.
+DOCUMENTOS_FUENTE = {"boletin_4259"}
+
 # Patrón de inicio de artículo: ARTICULO 51º.- / Art. 51º.- / ARTICULO 3. / Art.48 ...
 ART_RE = re.compile(
-    r"(?m)^[ \t]*(?:ART[IÍ]CULO|ART\.?|Art\.?)[ \t]*(\d+)[ \t]*[º°oª]?[ \t]*[.\-—:]*[ \t]*",
+    r"(?m)^[ \t]*(?:ART[IÍ]CULO|ART\.?|Art\.?)[ \t]*(?::[ \t]*)?(\d+)[ \t]*[º°oª]?[ \t]*[.\-—:]*[ \t]*",
     re.I,
 )
 
@@ -265,6 +274,8 @@ def cargar_normativas(carpeta) -> list:
         if ruta.name.startswith("~$"):
             continue
         if ruta.suffix.lower() not in (".pdf", ".docx"):
+            continue
+        if ruta.stem in DOCUMENTOS_FUENTE:
             continue
         bruto = extraer_texto(ruta)
         limpio = limpiar_texto(bruto)

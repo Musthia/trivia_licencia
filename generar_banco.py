@@ -35,6 +35,7 @@ DOC_NAC = "Ley Nacional de Tránsito N° 24.449"
 DOC_CERO = "Ley N° 27.714 — Argentina Cero Alcohol (modifica la Ley 24.449)"
 DOC_PROV = "Ley Provincial N° 5.037 (Corrientes)"
 DOC_MUN = "Ordenanza N° 3.202 — Código de Tránsito (Municipalidad de Corrientes)"
+DOC_PROC = "Ordenanza N° 7.376 — Código de Procedimiento para la Prevención y Sanción de Faltas (Municipalidad de Corrientes)"
 DOC_CONV = "Ordenanza N° 7.383 — Código de Convivencia (Municipalidad de Corrientes)"
 DOC_ANEXO = "Anexo al Artículo 22 — Sistema de Señalización Vial Uniforme (Anexo L)"
 
@@ -1193,6 +1194,99 @@ FACTORES_CONV = [
 
 
 # ---------------------------------------------------------------------------
+# Hechos curados: Ordenanza 7.376 (Código de Procedimiento para la
+# Prevención y Sanción de Faltas). Reemplaza el régimen procedimental de la
+# Ordenanza 3.588 y actualiza reglas que antes estaban en la Ord. 3.202.
+# ---------------------------------------------------------------------------
+FACTORES_PROC = [
+    f(DOC_PROC, "Art. 88", "Faltas y sanciones",
+      "¿Cuál es el plazo de prescripción de la acción y de la sanción por faltas en la ciudad de Corrientes?",
+      ["Tres años", "Un año", "Dos años", "Cinco años"],
+      "En todos los casos el plazo de prescripción es de tres (03) años.",
+      keys=["tres (03) anos", "un ano", "dos anos", "cinco anos"]),
+    f(DOC_PROC, "Art. 84", "Faltas y sanciones",
+      "Si el supuesto infractor opta por el pago voluntario antes de la audiencia de comparecencia, ¿qué reducción puede obtener?",
+      ["Hasta el 50% del valor de la multa", "Hasta el 25% del valor de la multa",
+       "Hasta el 75% del valor de la multa", "No tiene derecho a reducción"],
+      "Si el supuesto infractor opta por el pago voluntario antes de la audiencia de comparecencia, tendrá derecho a la reducción hasta el cincuenta por ciento (50%) del valor de la multa.",
+      keys=["cincuenta por ciento (50%)", "veinticinco por ciento (25%)",
+            "setenta y cinco por ciento (75%)", "no tiene derecho a reduccion"]),
+    f(DOC_PROC, "Art. 84", "Faltas y sanciones",
+      "¿En qué caso el pago voluntario no tiene derecho a descuento según el Código de Procedimiento?",
+      ["En faltas de urbanismo y edificación", "En faltas de tránsito",
+       "En faltas leves", "En faltas de comercio"],
+      "En el supuesto de faltas de urbanismo y edificación no tendrá derecho al descuento, en el caso de optar por el pago voluntario.",
+      keys=["faltas de urbanismo y edificacion", "faltas de transito",
+            "faltas leves", "faltas de comercio"]),
+    f(DOC_PROC, "Art. 87", "Faltas y sanciones",
+      "¿En qué plazo debe cometerse la misma falta para que exista reiteración según el Código de Procedimiento?",
+      ["Dentro de un año desde que la sanción queda firme", "Dentro de dos años",
+       "Dentro de seis meses", "Dentro de tres años"],
+      "Si el infractor comete la misma falta dentro del término de un (01) año, contado desde que la sanción queda firme en sede administrativa o judicial, habrá reiteración.",
+      keys=["un (01) ano", "dos anos", "seis meses", "tres anos"]),
+    f(DOC_PROC, "Art. 48", "Faltas y sanciones",
+      "¿Es procedente la aplicación de la pena de arresto en el ámbito municipal?",
+      ["No, es improcedente y los actos que la dispongan son nulos",
+       "Sí, hasta treinta días", "Sí, solo para faltas graves",
+       "Sí, con autorización del juez"],
+      "Es improcedente en el ámbito municipal la aplicación de la pena de arresto o cualquier otra que implique afectación de la libertad ambulatoria.",
+      keys=["improcedente en el ambito municipal la aplicacion de la pena de arresto",
+            "hasta treinta dias", "solo para faltas graves", "con autorizacion del juez"]),
+    f(DOC_PROC, "Art. 46", "Faltas y sanciones",
+      "Si una falta es cometida por una persona menor de edad, ¿quién responde según el Código de Procedimiento?",
+      ["Su progenitor, tutor, adoptante o guardador, como responsable principal o solidario",
+       "Solo el menor de edad", "Nadie, porque los menores son inimputables",
+       "El Estado municipal"],
+      "En todos los casos, si la falta es cometida por una persona menor de edad, responde su progenitor titular de responsabilidad parental, tutor, adoptante o guardador, según corresponda como responsable principal o solidario.",
+      keys=["progenitor titular de responsabilidad parental, tutor, adoptante o guardador",
+            "solo el menor de edad", "nadie, porque los menores son inimputables",
+            "el estado municipal"]),
+    f(DOC_PROC, "Art. 38", "Faltas y sanciones",
+      "Si no se identifica al autor de una falta de tránsito, ¿quién responde según el Código de Procedimiento?",
+      ["El titular registral del vehículo, salvo que acredite enajenación o cesión",
+       "El acompañante del conductor", "El taller mecánico que reparó el vehículo",
+       "Nadie, la falta queda impune"],
+      "Si el autor de la falta de tránsito no es identificado, responde el titular registral del vehículo excepto que acredite haberlo enajenado mediante la presentación de la denuncia de venta efectuada ante el Registro Nacional de la Propiedad Automotor, o haber cedido su tenencia o custodia, en cuyo caso deberá identificar al responsable o a quien se atribuya la falta.",
+      keys=["titular registral del vehiculo", "acompanante del conductor",
+            "taller mecanico que reparo el vehiculo", "nadie, la falta queda impune"]),
+    f(DOC_PROC, "Art. 126", "Procedimiento",
+      "Notificado el inicio del procedimiento sancionatorio, ¿qué plazo tiene el supuesto infractor para comparecer y ejercer su defensa por escrito?",
+      ["Tres días", "Cinco días", "Diez días", "Quince días"],
+      "Si desea realizar su defensa por escrito, la obligación de comparecer en el plazo de tres (03) días para ejercer su derecho de defensa",
+      keys=["tres (03) dias", "cinco dias", "diez dias", "quince dias"]),
+    f(DOC_PROC, "Art. 290", "Procedimiento",
+      "¿Cuál es el plazo para interponer el recurso de revocatoria contra un acto sancionatorio municipal?",
+      ["Tres días", "Cinco días", "Diez días", "Quince días"],
+      "El recurso de revocatoria deberá ser interpuesto dentro del plazo de tres (03) días",
+      keys=["tres (03) dias", "cinco dias", "diez dias", "quince dias"]),
+    f(DOC_PROC, "Art. 276", "Procedimiento",
+      "¿Cuáles son los únicos recursos disponibles en el procedimiento sancionatorio municipal?",
+      ["Aclaratoria, revocatoria y revisión", "Apelación, nulidad y revisión",
+       "Revocatoria y apelación", "Solo revocatoria"],
+      "El interesado dispone en el procedimiento sancionatorio sólo de los siguientes recursos: a) Aclaratoria; b) Revocatoria; c) Revisión.",
+      keys=["aclaratoria; b) revocatoria; c) revision", "apelacion, nulidad y revision",
+            "revocatoria y apelacion", "solo revocatoria"]),
+    f(DOC_PROC, "Art. 251", "Procedimiento",
+      "¿Cuánto puede durar como máximo una medida precautoria dispuesta en un procedimiento de faltas?",
+      ["Seis meses", "Tres meses", "Un año", "Indefinidamente"],
+      "En ningún caso, la medida precautoria de la especie de que se trate, podrá superar la vigencia de seis (06) meses contados desde su vigencia",
+      keys=["seis (06) meses", "tres meses", "un ano", "indefinidamente"]),
+    f(DOC_PROC, "Art. 83", "Faltas y sanciones",
+      "¿Cuál es una causa de extinción de la acción y de la sanción según el Código de Procedimiento?",
+      ["El pago voluntario de la sanción de multa", "La reiteración de la falta",
+       "La interposición de un recurso", "La reincidencia"],
+      "c. por el pago voluntario de la sanción de multa;",
+      keys=["pago voluntario de la sancion de multa", "reiteracion de la falta",
+            "interposicion de un recurso", "reincidencia"]),
+    f(DOC_PROC, "Art. 299", "Procedimiento",
+      "¿Por cuánto tiempo quedan registrados los antecedentes de la comisión de faltas?",
+      ["Cinco años", "Tres años", "Un año", "Diez años"],
+      "Quedan registrados los antecedentes de la comisión de faltas por el plazo de cinco (05) años, vencido el cual se cancela automáticamente.",
+      keys=["cinco (05) anos", "tres anos", "un ano", "diez anos"]),
+]
+
+
+# ---------------------------------------------------------------------------
 # Hechos adicionales: Ley Nacional 24.449 (artículos complementarios)
 # ---------------------------------------------------------------------------
 FACTORES_NAC_EXTRA = [
@@ -1644,12 +1738,6 @@ FACTORES_MUN_EXTRA = [
       ["Mayores de 14 años", "Mayores de 18 años", "Mayores de 21 años", "Mayores de 16 años"],
       "Los mayores de 14 años",
       keys=["los mayores de 14 anos", "mayores de 18 anos", "mayores de 21 anos", "mayores de 16 anos"]),
-    f(DOC_MUN, "Art. 201", "Faltas y sanciones",
-      "¿Cuál es el plazo de prescripción para la acción por falta leve en Corrientes?",
-      ["Un año", "Dos años", "Seis meses", "Tres años"],
-      "Al año para la acción por falta leve",
-      keys=["al ano para la accion por falta leve", "a los dos anos para la accion por falta leve",
-            "seis meses", "tres anos"]),
     f(DOC_MUN, "Art. 242", "Prioridades de paso",
       "En la rotonda de la Virgen de Itatí, ¿quién tiene prioridad?",
       ["Los vehículos que ya circulan por la rotonda", "Los que ingresan a la rotonda", "Los peatones",
@@ -2095,12 +2183,18 @@ def construir_banco() -> tuple[list[dict], list[tuple[str, str]]]:
     if BANCO.exists():
         data = json.loads(BANCO.read_text(encoding="utf-8"))
         existente = data.get("preguntas", data) if isinstance(data, dict) else data
-    preguntas = [dict(p) for p in existente]
+    # La Ord. 7.376 (art. 88) unificó la prescripción en tres años y reemplazó
+    # el régimen de la Ord. 3.202 (art. 201), que fijaba un año para las faltas
+    # leves. Se descarta esa pregunta obsoleta antes de reconstruir el banco.
+    def _obsoleta(p: dict) -> bool:
+        return (p.get("norma") == DOC_MUN and p.get("articulo") == "Art. 201")
+
+    preguntas = [dict(p) for p in existente if not _obsoleta(p)]
     vistos = {ni.normalizar(p.get("enunciado", "")) for p in preguntas}
     errores = []
 
     todos = (FACTORES_NAC + FACTORES_NAC_EXTRA + FACTORES_CERO + FACTORES_PROV +
-             FACTORES_MUN + FACTORES_MUN_EXTRA + FACTORES_CONV)
+             FACTORES_MUN + FACTORES_MUN_EXTRA + FACTORES_CONV + FACTORES_PROC)
     for i, hecho in enumerate(todos):
         entrada, motivo = _entrada_desde_hecho(hecho, docs, i)
         if entrada is None:
